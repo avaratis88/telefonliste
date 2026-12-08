@@ -36,7 +36,7 @@ input{width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border:2
 .nums small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
 p{color:var(--mut)}
 .help{margin-top:8px;padding:4px 14px;border-radius:10px;background:var(--card)}.help h2{font-size:17px;margin:10px 0 4px}.help ol{margin:4px 0;padding-left:20px}.help li{margin:4px 0}.help p{margin:8px 0}
-details.paste{margin-top:8px}details.paste summary{padding:12px;text-align:center;border-radius:10px;background:var(--card);list-style:none;cursor:pointer;font-weight:600}details.paste summary::-webkit-details-marker{display:none}
+details.paste{margin-top:20px}details.paste summary{padding:14px;text-align:center;border-radius:10px;background:#0a84ff;color:#fff;font-weight:700;font-size:1.05em;box-shadow:0 2px 8px rgba(10,132,255,.4);list-style:none;cursor:pointer}details.paste summary::-webkit-details-marker{display:none}
 textarea{width:100%;box-sizing:border-box;height:140px;margin-top:8px;font:13px ui-monospace,monospace;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
 .btn{width:100%;margin-top:6px;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
 .own{font-size:10px;font-weight:600;opacity:.8;display:block}
@@ -52,7 +52,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .l{background:#8d86b3;color:#fff}table.dt{table-layout:fixed}table.dt td{padding:6px 3px;overflow-wrap:anywhere}table.dt th:first-child{width:30%}td.k{font-weight:700;font-size:12px;white-space:normal}td.k small,.hit small.h{display:block;font-size:10px;font-weight:400;opacity:.85}
 .z{display:block;white-space:nowrap}.z i{font-style:normal;font-size:11px;color:var(--mut);display:block}.z b{font-weight:600;font-size:14px;user-select:all}
 .hit .zs{display:flex;gap:12px;margin-top:4px}.hit .zs>span{flex:1}.hit .zs small{display:block;font-size:11px;color:var(--mut)}
-.load{display:block;margin-top:20px;padding:14px;text-align:center;border-radius:10px;background:#0a84ff;color:#fff;font-weight:700;font-size:1.05em;box-shadow:0 2px 8px rgba(10,132,255,.4);cursor:pointer}
+.load{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suchen: Station, Fach, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div></div>
 <div id="help" class="help" hidden>
@@ -64,8 +64,9 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p><b>Android</b></p>
 <ol><li>Diese Seite im Browser öffnen.</li><li>Oben rechts auf das <b>Menü ⋮</b> tippen.</li><li><b>Zum Startbildschirm hinzufügen</b> (oder <b>App installieren</b>) wählen.</li><li>App ab jetzt über das Symbol öffnen.</li></ol>
 <h2>2. Nummern laden (einmalig)</h2>
-<ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen (Endung egal, auch .txt).</li></ol>
-<p><b>Android/WhatsApp:</b> Lässt sich die Datei nicht speichern oder auswählen, sie mit einem Texteditor öffnen (oder den Inhalt als Nachricht schicken lassen), alles kopieren und unten unter <b>Nummern als Text einfügen</b> einfügen.</p>
+<p><b>Empfohlen: als Text einfügen</b></p>
+<ol><li>Den kompletten Inhalt der Nummerndatei kopieren (z. B. aus der Nachricht des Eigentümers oder nach Öffnen der Datei in einem Texteditor).</li><li>In der App vom Home-Bildschirm unten auf den blauen Button <b>Nummern als Text einfügen</b> tippen, einfügen und <b>Übernehmen</b> tippen.</li></ol>
+<p><b>Alternative:</b> Nummerndatei in der Dateien-App speichern, unten auf <b>Nummerndatei laden (.json)</b> tippen und die Datei wählen (Endung egal, auch .txt).</p>
 <p><b>Ärzte vom Dienst:</b> Die Gesamtdatei enthält auch die Arztbereitschaft. Sie erscheint in der Liste unter den Stationen und ist durchsuchbar. Eine reine Dienstdatei lässt sich genauso laden; die Stationen bleiben dabei erhalten.</p>
 <h2>3. Nummern anpassen (optional)</h2>
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
@@ -74,8 +75,8 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
 <section id="v0"><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
-<label class="load">Nummerndatei laden<input id="file" type="file" hidden></label>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
+<label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
 <p id="msg" role="status"></p>
 <button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen">+</button>
 <dialog id="dlg"><form id="frm" method="dialog">

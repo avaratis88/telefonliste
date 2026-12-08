@@ -52,9 +52,10 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .l{background:#8d86b3;color:#fff}table.dt{table-layout:fixed}table.dt td{padding:6px 3px;overflow-wrap:anywhere}table.dt th:first-child{width:30%}td.k{font-weight:700;font-size:12px;white-space:normal}td.k small,.hit small.h{display:block;font-size:10px;font-weight:400;opacity:.85}
 .z{display:block;white-space:nowrap}.z i{font-style:normal;font-size:11px;color:var(--mut);display:block}.z b{font-weight:600;font-size:14px;user-select:all}
 .hit .zs{display:flex;gap:12px;margin-top:4px}.hit .zs>span{flex:1}.hit .zs small{display:block;font-size:11px;color:var(--mut)}
+.dh.gh{margin:14px 0 4px;font-size:14px;color:var(--mut)}table.de th:first-child{width:46%}td.k small.u{font-weight:600;opacity:1}.de .z b{font-size:15px}
 .load{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
 </style></head><body><main>
-<div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suchen: Station, Fach, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div></div>
+<div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div></div>
 <div id="help" class="help" hidden>
 <h2>Kurzanleitung</h2>
 <p>Nummern schnell finden: Die Liste zeigt alle Stationen. Das <b>Suchfeld</b> oben filtert sie beim Tippen nach Station, Fachbereich oder Nummer, auch Ärzte vom Dienst und weitere Rufnummern; das <b>×</b> löscht die Suche.</p>
@@ -68,6 +69,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <ol><li>Den kompletten Inhalt der Nummerndatei kopieren (z. B. aus der Nachricht des Eigentümers oder nach Öffnen der Datei in einem Texteditor).</li><li>In der App vom Home-Bildschirm unten auf den blauen Button <b>Nummern als Text einfügen</b> tippen, einfügen und <b>Übernehmen</b> tippen.</li></ol>
 <p><b>Alternative:</b> Nummerndatei in der Dateien-App speichern, unten auf <b>Nummerndatei laden (.json)</b> tippen und die Datei wählen (Endung egal, auch .txt).</p>
 <p><b>Ärzte vom Dienst:</b> Die Gesamtdatei enthält auch die Arztbereitschaft. Sie erscheint in der Liste unter den Stationen und ist durchsuchbar. Eine reine Dienstdatei lässt sich genauso laden; die Stationen bleiben dabei erhalten.</p>
+<p><b>DECT-Liste Anästhesie:</b> Enthält die Gesamtdatei auch die DECT-Liste (Dienste, Ärztinnen und Ärzte, OP-Säle, Ambulanz, IMC/Intensiv), steht sie als eigener Abschnitt ganz unten und ist über das Suchfeld nach Name, Funktion oder Nummer durchsuchbar. Einträge mit <b>⚠</b> sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer) und sollten geprüft werden.</p>
 <h2>3. Nummern anpassen (optional)</h2>
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
@@ -94,6 +96,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <dialog id="dlg2"><form id="frm2" method="dialog">
 <h2>Eintrag bearbeiten</h2>
 <label id="g0l">Klinik<input id="g0" autocomplete="off"></label>
+<label id="g5l">Funktion<input id="g5" autocomplete="off"></label>
 <label>Hinweis (optional)<input id="g1" autocomplete="off"></label>
 <label id="g2l">Mo–Fr<textarea id="g2" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
 <label id="g3l">Wochenende (leer = rund um die Uhr wie Mo–Fr)<textarea id="g3" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
@@ -106,18 +109,23 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 </form></dialog>
 </main>
 <script>
-let D=[],O=[],N={dienst:[],weitere:[]},M={},SH=false,E=null;
+let D=[],O=[],N={dienst:[],weitere:[]},X=[],M={},SH=false,E=null;
 const $=id=>document.getElementById(id);
 const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[\s\-.\/]/g,'');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const valid=d=>Array.isArray(d)&&d.length&&d.every(r=>Array.isArray(r)&&r.length===6&&r.every(x=>typeof x==='string'));
 const vz=z=>Array.isArray(z)&&z.length&&z.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'));
 const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
+const va=a=>Array.isArray(a)&&a.every(g=>g&&typeof g.g==='string'&&Array.isArray(g.e)&&g.e.every(r=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')));
+const vx=a=>vd(a)&&a.every(e=>typeof e.g==='string');
+const pn=x=>{if(!/\d/.test(x))return[x,''];const j=x.lastIndexOf(' ');return j>0&&/\d/.test(x.slice(j+1))?[x.slice(0,j),x.slice(j+1)]:['',x]};
+const cvd=a=>a.flatMap(g=>g.e.map(([k,f,d,w,h])=>{const mf=[...(d?[['DECT',d]]:[]),...w.split(';').map(x=>x.trim()).filter(Boolean).map(pn)];const e={g:g.g,k,mf:mf.length?mf:[['','–']]};if(f)e.f=f;if(h)e.h=h;return e}));
 const zl=z=>z.map(([t,n])=>`<span class="z">${t?`<i>${esc(t)}</i>`:''}<b>${esc(n).replace(/\//g,'/<wbr>')}</b></span>`).join('');
 const dc=(e,i)=>e.c?esc(e.c):i%2?'n':'l';
 const GL={d:'dienst',w:'weitere'};
-const key=(g,i)=>g==='s'?'s:'+D[i][0]:g+':'+N[GL[g]][i].k;
-const orig=(g,i)=>g==='s'?D[i].slice(0,5):N[GL[g]][i];
+const L=g=>g==='e'?X:N[GL[g]];
+const key=(g,i)=>g==='s'?'s:'+D[i][0]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
+const orig=(g,i)=>g==='s'?D[i].slice(0,5):L(g)[i];
 const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
 const cls=x=>` ed${x.f==='ausgeblendet'?' hid':''}" data-r="${x.ref}`;
 function st(){
@@ -127,25 +135,34 @@ function st(){
   return a;
 }
 function dn(g){
-  return N[GL[g]].map((e,i)=>{const m=M[key(g,i)];if(m&&m.x&&!SH)return null;return{e:m&&m.v?{...m.v,s:e.s}:e,ref:g+i,f:m?(m.x?'ausgeblendet':'geändert'):''}}).filter(Boolean);
+  return L(g).map((e,i)=>{const m=M[key(g,i)];if(m&&m.x&&!SH)return null;return{e:m&&m.v?{...m.v,s:e.s,g:e.g}:e,ref:g+i,f:m?(m.x?'ausgeblendet':'geändert'):''}}).filter(Boolean);
 }
 function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>'){
   if(!a.length)return'';
   return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${esc(e.k)}${e.h?`<small>${esc(e.h)}</small>`:''}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
 }
+function etab(a){
+  if(!a.length)return'';
+  let h='<h2 class="dh">DECT-Liste Anästhesie<small>⚠ = unsicher oder widersprüchlich, bitte prüfen</small></h2>',g=null,j=0;
+  a.forEach(x=>{const e=x.e;
+    if(e.g!==g){h+=(g===null?'':'</tbody></table>')+`<h3 class="dh gh">${esc(e.g)}</h3><table class="dt de"><thead><tr><th>Name</th><th>DECT</th><th>Weitere</th></tr></thead><tbody>`;g=e.g;j=0}
+    const d=e.mf.filter(z=>z[0]==='DECT'),o=e.mf.filter(z=>z[0]!=='DECT');
+    h+=`<tr class="${cls(x)}"><td class="k st ${e.c?esc(e.c):j++%2?'n':'l'}">${esc(e.k)}${e.f?`<small>${esc(e.f)}</small>`:''}${e.h?`<small class="u">⚠ ${esc(e.h)}</small>`:''}${flag(x.f)}</td><td>${d.length?zl(d.map(z=>['',z[1]])):'–'}</td><td>${zl(o)}</td></tr>`});
+  return h+'</tbody></table>';
+}
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
 function render(){
-  $('help').hidden=D.length+N.dienst.length+N.weitere.length>0;
+  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;
   const w=words(),q=w.length>0;
   $('qx').hidden=!$('q').value;
   const ok=x=>!q||x.f!=='ausgeblendet';
   const S=st().filter(x=>ok(x)&&(!q||hit([...x.r.slice(0,4),...(x.r[5]||'').split(' ')],w)));
   const fd=g=>dn(g).filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.h||'',...(x.e.s||'').split(' '),...x.e.mf.flat(),...(x.e.we||[]).flat()],w)));
-  const A=fd('d'),B=fd('w');
-  $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length>0;
+  const A=fd('d'),B=fd('w'),C=dn('e').filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.f||'',x.e.g,x.e.h||'',...x.e.mf.flat()],w)));
+  $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length+C.length>0;
   const nh=Object.values(M).filter(m=>m.x).length;
-  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
   $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${r[0]}${flag(x.f)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }
@@ -154,6 +171,7 @@ $('q').onkeydown=e=>{if(e.key==='Escape'){$('q').value='';render()}else if(e.key
 $('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-dienst'));if(d&&vd(d.dienst)&&vd(d.weitere))N=d}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('st-dect'));if(vx(d))X=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.filter(r=>Array.isArray(r)&&r.length>=5&&r.every(x=>typeof x==='string'))}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
 render();
@@ -163,7 +181,7 @@ const saveOwn=()=>store('st-own',O),saveMod=()=>store('st-mod',M);
 function setMod(k,m){if(m)M[k]=m;else delete M[k];saveMod();render()}
 function edit(ref){
   E=ref;const g=ref[0],i=+ref.slice(1);
-  if(g==='d'||g==='w')return editD(g,i);
+  if(g==='d'||g==='w'||g==='e')return editD(g,i);
   const m=g==='s'?M[key(g,i)]:null;
   const r=g==='n'?['','','','','n']:g==='o'?O[i]:m&&m.v?m.v:D[i];
   F.forEach((f,n)=>f.value=r[n]||(n===4?'n':''));
@@ -175,8 +193,8 @@ const zt=z=>(z||[]).map(([t,n])=>(t?t+' ':'')+n).join('\n');
 const pz=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const j=l.lastIndexOf(' ');return j<0?['',l]:[l.slice(0,j).trim(),l.slice(j+1)]});
 function editD(g,i){
   const m=M[key(g,i)],e=m&&m.v?m.v:orig(g,i);
-  G[0].value=e.k;G[1].value=e.h||'';G[2].value=zt(e.mf);G[3].value=zt(e.we);G[4].value=e.c||'';
-  $('g0l').firstChild.textContent=g==='d'?'Klinik':'Bereich';$('g2l').firstChild.textContent=g==='d'?'Mo–Fr':'Nummer(n)';$('g3l').style.display=g==='w'?'none':'';
+  G[0].value=e.k;G[1].value=e.h||'';$('g5').value=e.f||'';$('g5l').style.display=g==='e'?'':'none';G[2].value=zt(e.mf);G[3].value=zt(e.we);G[4].value=e.c||'';
+  $('g0l').firstChild.textContent=g==='d'?'Klinik':g==='e'?'Name':'Bereich';$('g2l').firstChild.textContent=g==='d'?'Mo–Fr':g==='e'?'Nummern (je Zeile z. B. DECT 13xxx oder Tel 5xxxx)':'Nummer(n)';$('g3l').style.display=g==='d'?'':'none';
   $('rst2').hidden=!m;$('hide2').textContent=m&&m.x?'Einblenden':'Ausblenden';$('gm').textContent='';
   $('dlg2').showModal();
 }
@@ -196,9 +214,9 @@ $('frm2').onsubmit=e=>{
   const v={k:G[0].value.trim(),mf:pz(G[2].value)};
   if(!v.k){e.preventDefault();$('gm').textContent='Name angeben.';return}
   if(!v.mf.length){e.preventDefault();$('gm').textContent='Mindestens eine Nummer angeben.';return}
-  const h=G[1].value.trim(),we=g==='d'?pz(G[3].value):[];
-  if(h)v.h=h;if(we.length)v.we=we;if(G[4].value)v.c=G[4].value;
-  const same=JSON.stringify([v.k,v.h,v.mf,v.we,v.c])===JSON.stringify([o.k,o.h,o.mf,o.we,o.c]);
+  const h=G[1].value.trim(),we=g==='d'?pz(G[3].value):[],fu=g==='e'?$('g5').value.trim():'';
+  if(fu)v.f=fu;if(h)v.h=h;if(we.length)v.we=we;if(G[4].value)v.c=G[4].value;
+  const same=JSON.stringify([v.k,v.f,v.h,v.mf,v.we,v.c])===JSON.stringify([o.k,o.f,o.h,o.mf,o.we,o.c]);
   const x=M[k]&&M[k].x?{x:1}:{};
   setMod(k,same?(x.x?x:null):{...x,v});
 };
@@ -211,16 +229,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('.ed');if(t)edit(
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
-  let st=null,dn=null;
+  let st=null,dn=null,xd=null;
   if(Array.isArray(d)){if(!valid(d))return bad;st=d}
   else if(d&&typeof d==='object'){
     if(d.stationen!==undefined){if(!valid(d.stationen))return bad;st=d.stationen}
     if(d.dienst!==undefined||d.weitere!==undefined){const a=d.dienst||[],b=d.weitere||[];if(!vd(a)||!vd(b))return bad;dn={dienst:a,weitere:b}}
-    if(!st&&!dn)return bad;
+    if(d.dect!==undefined){if(!va(d.dect))return bad;xd=cvd(d.dect)}
+    if(!st&&!dn&&!xd)return bad;
   }else return bad;
-  if(st)D=st;if(dn)N=dn;render();
-  const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':''].filter(Boolean).join(' und ');
-  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+  if(st)D=st;if(dn)N=dn;if(xd)X=xd;render();
+  const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':'',xd?xd.length+' DECT-Einträge':''].filter(Boolean).join(' und ');
+  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;

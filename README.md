@@ -7,7 +7,7 @@ iPhone-Web-App, um Stationstelefone schnell zu finden.
 
 App: https://avaratis88.github.io/telefonliste/
 
-## Installation am iPhone (Browser)
+## Anwendung zum Homebildschirm hinzufügen
 
 1. Den Link oben im Browser öffnen.
 2. Oben rechts auf das **Teilen-Symbol** tippen.

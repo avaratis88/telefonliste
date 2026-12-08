@@ -34,11 +34,18 @@ input{width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border:2
 .nums small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
 p{color:var(--mut)}
 .load{display:block;margin-top:20px;padding:12px;text-align:center;border-radius:8px;background:var(--card)}
+details{margin-top:8px}summary{padding:12px;text-align:center;border-radius:8px;background:var(--card);list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+textarea{width:100%;box-sizing:border-box;height:140px;margin-top:8px;font:13px ui-monospace,monospace;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.btn{width:100%;margin-top:6px;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
+.help{font-size:13px}
 </style></head><body><main>
 <nav role="tablist"><button role="tab" id="t0">Liste</button><button role="tab" id="t1">Suche</button></nav>
 <section id="v0"><table><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table></section>
 <section id="v1" hidden><input id="q" type="search" placeholder="Fachbereich, Station oder Nummer" autocomplete="off" aria-label="Suche"><div id="res"></div></section>
-<label class="load">Nummerndatei laden<input id="file" type="file" accept=".json,application/json" hidden></label><p id="msg" role="status"></p>
+<label class="load">Nummerndatei laden<input id="file" type="file" hidden></label>
+<details id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
+<p id="msg" role="status"></p>
+<p class="help">Android: Lässt sich die Datei aus WhatsApp nicht laden, erst in „Eigene Dateien/Downloads“ speichern und dann über „Nummerndatei laden“ wählen (Endung egal, auch .txt). Klappt das nicht, die Datei mit einem Texteditor öffnen, alles kopieren und unter „Nummern als Text einfügen“ einfügen.</p>
 </main>
 <script>
 let D=[];
@@ -66,12 +73,21 @@ $('q').oninput=search;
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=clean(d)}catch(e){}
 render();
 if(!D.length)$('msg').textContent='Noch keine Nummern geladen.';
+function load(t){
+  let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
+  if(!valid(d))return'Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
+  D=clean(d);render();
+  try{localStorage.setItem('st-data',JSON.stringify(d));return d.length+' Einträge gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+}
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;D=clean(d);render();
-    try{localStorage.setItem('st-data',JSON.stringify(d));$('msg').textContent=d.length+' Einträge gespeichert.'}catch(x){$('msg').textContent='Geladen, aber nicht gespeichert.'}
-  }catch(x){$('msg').textContent='Datei nicht lesbar.'}
+  try{$('msg').textContent=load(await f.text())}catch(x){$('msg').textContent='Datei nicht lesbar.'}
   e.target.value='';
+};
+$('take').onclick=()=>{
+  const t=$('txt').value;if(!t.trim()){$('msg').textContent='Textfeld ist leer.';return}
+  const m=load(t);$('msg').textContent=m;
+  if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
 };
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let last=0;try{last=+localStorage.getItem('st-tab')||0}catch(e){}

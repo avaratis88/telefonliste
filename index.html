@@ -16,9 +16,11 @@
 :root[data-theme=light]{--bg:#fff;--fg:#111;--mut:#666;--line:#ddd;--card:#f4f4f5}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) calc(8px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
-nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;padding:8px 0;z-index:2}
-nav button{flex:1;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--card);color:var(--fg)}
-nav button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.sb{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}.qw{position:relative}
+#q{padding:13px 52px;text-align:center;font-size:19px;-webkit-appearance:none;appearance:none}#q:focus{outline:0;border-color:#0a84ff}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--mut);font:400 26px/1 system-ui;cursor:pointer}
+#none{text-align:center}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:center;padding:7px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:12px;color:var(--mut);text-align:center}
@@ -52,10 +54,10 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .hit .zs{display:flex;gap:12px;margin-top:4px}.hit .zs>span{flex:1}.hit .zs small{display:block;font-size:11px;color:var(--mut)}
 .load{display:block;margin-top:20px;padding:14px;text-align:center;border-radius:10px;background:#0a84ff;color:#fff;font-weight:700;font-size:1.05em;box-shadow:0 2px 8px rgba(10,132,255,.4);cursor:pointer}
 </style></head><body><main>
-<nav role="tablist"><button role="tab" id="t0">Liste</button><button role="tab" id="t1">Suche</button></nav>
+<div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suchen: Station, Fach, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div></div>
 <div id="help" class="help" hidden>
 <h2>Kurzanleitung</h2>
-<p>Nummern schnell finden: Reiter <b>Liste</b> zeigt alle Stationen, Reiter <b>Suche</b> findet Station, Fachbereich oder Nummer.</p>
+<p>Nummern schnell finden: Die Liste zeigt alle Stationen. Das <b>Suchfeld</b> oben filtert sie beim Tippen nach Station, Fachbereich oder Nummer, auch Ärzte vom Dienst und weitere Rufnummern; das <b>×</b> löscht die Suche.</p>
 <h2>1. Anwendung zum Homebildschirm hinzufügen</h2>
 <p><b>iPhone</b></p>
 <ol><li>Diese Seite im Browser öffnen.</li><li>Oben rechts auf das <b>Teilen-Symbol</b> tippen.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>App ab jetzt über das Symbol öffnen.</li></ol>
@@ -71,8 +73,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
-<section id="v0"><table><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
-<section id="v1" hidden><input id="q" type="search" placeholder="Fachbereich, Station oder Nummer" autocomplete="off" aria-label="Suche"><div id="res"></div></section>
+<section id="v0"><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
 <label class="load">Nummerndatei laden<input id="file" type="file" hidden></label>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <p id="msg" role="status"></p>
@@ -131,32 +132,25 @@ function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>'){
   if(!a.length)return'';
   return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${esc(e.k)}${e.h?`<small>${esc(e.h)}</small>`:''}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
 }
+const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
+const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
 function render(){
   $('help').hidden=D.length+N.dienst.length+N.weitere.length>0;
+  const w=words(),q=w.length>0;
+  $('qx').hidden=!$('q').value;
+  const ok=x=>!q||x.f!=='ausgeblendet';
+  const S=st().filter(x=>ok(x)&&(!q||hit([...x.r.slice(0,4),...(x.r[5]||'').split(' ')],w)));
+  const fd=g=>dn(g).filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.h||'',...(x.e.s||'').split(' '),...x.e.mf.flat(),...(x.e.we||[]).flat()],w)));
+  const A=fd('d'),B=fd('w');
+  $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length>0;
   const nh=Object.values(M).filter(m=>m.x).length;
-  $('dn').innerHTML=dtab(dn('d'),'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(dn('w'),'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+(nh||SH?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
-  $('list').innerHTML=st().map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${r[0]}${flag(x.f)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
-  search();
+  $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${r[0]}${flag(x.f)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }
-function search(){
-  const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);
-  if(!words.length){$('res').innerHTML='<p>Station, Fachbereich oder Nummer eingeben.</p>';return}
-  const vis=x=>x.f!=='ausgeblendet';
-  const hits=st().filter(vis).filter(({r})=>{const f=[r[0],r[1],r[2],r[3],...r[5].split(' ')].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
-  const rank=x=>norm(x.r[1]).startsWith(words[0])?0:1;
-  hits.sort((a,b)=>rank(a)-rank(b));
-  const dh=dn('d').map(x=>[x,'Dienst']).concat(dn('w').map(x=>[x,'Weitere'])).filter(([x])=>vis(x)).filter(([{e}])=>{const f=[e.k,...(e.s||'').split(' '),...e.mf.flat(),...(e.we||[]).flat()].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
-  const zs=e=>e.we?`<span><small>Mo–Fr</small>${zl(e.mf)}</span><span><small>Wochenende</small>${zl(e.we)}</span>`:`<span>${zl(e.mf)}</span>`;
-  $('res').innerHTML=hits.map(x=>{const r=x.r.map(esc);return`<div class="hit${cls(x)}"><span class="st ${r[4]}">${r[0]}${flag(x.f)}</span><div><b>${r[1]}</b><div class="nums" style="padding:0"><span><small>Mobil</small>${r[2]}</span><span><small>Tresen</small>${r[3]}</span></div></div></div>`}).join('')+dh.map(([x,g])=>{const e=x.e;return`<div class="hit${cls(x)}"><span class="st ${e.c?esc(e.c):'l'}">${g}${flag(x.f)}</span><div><b>${esc(e.k)}</b>${e.h?`<small class="h">${esc(e.h)}</small>`:''}<div class="zs">${zs(e)}</div></div></div>`}).join('')||'<p>Kein Treffer.</p>';
-}
-function tab(i,user){
-  [0,1].forEach(n=>{$('v'+n).hidden=n!==i;$('t'+n).setAttribute('aria-selected',n===i)});
-  try{localStorage.setItem('st-tab',i)}catch(e){}
-  if(i===1&&user)$('q').focus();
-}
-$('t0').onclick=()=>tab(0,true);$('t1').onclick=()=>tab(1,true);
-$('q').oninput=search;
+$('q').oninput=()=>{render();if(scrollY>0)scrollTo(0,0)};
+$('q').onkeydown=e=>{if(e.key==='Escape'){$('q').value='';render()}else if(e.key==='Enter')$('q').blur()};
+$('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-dienst'));if(d&&vd(d.dienst)&&vd(d.weitere))N=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.filter(r=>Array.isArray(r)&&r.length>=5&&r.every(x=>typeof x==='string'))}catch(e){}
@@ -238,6 +232,5 @@ $('take').onclick=()=>{
   if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
 };
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-let last=0;try{last=+localStorage.getItem('st-tab')||0}catch(e){}
-tab(last);
+try{localStorage.removeItem('st-tab')}catch(e){}
 </script></body></html>

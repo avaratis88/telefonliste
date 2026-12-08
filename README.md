@@ -27,7 +27,9 @@ App: https://avaratis88.github.io/telefonliste/
 
 1. Die Nummerndatei (`.json`) vom Eigentümer der App besorgen und in der Dateien-App speichern.
 2. Die App **vom Home-Bildschirm** öffnen und unten auf **Nummerndatei laden** tippen.
-3. Die JSON-Datei auswählen. Die Meldung „… Einträge gespeichert.“ bestätigt den Import.
+3. Die Datei auswählen (die Endung ist egal, auch `.txt` geht). Die Meldung „… Einträge gespeichert.“ bestätigt den Import.
+
+**Alternative: Nummern als Text einfügen.** Den kompletten Inhalt der Nummerndatei kopieren, in der App unter **Nummern als Text einfügen** einfügen und **Übernehmen** tippen. Das hilft vor allem auf Android, wenn WhatsApp die Datei nur öffnen statt speichern will: Datei mit einem Texteditor öffnen oder den Inhalt als Nachricht schicken lassen, dann alles kopieren.
 
 Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Datei deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut laden.
 

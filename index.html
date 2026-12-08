@@ -34,6 +34,9 @@ input{width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border:2
 .nums small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
 p{color:var(--mut)}
 .help{margin-top:8px;padding:4px 14px;border-radius:10px;background:var(--card)}.help h2{font-size:17px;margin:10px 0 4px}.help ol{margin:4px 0;padding-left:20px}.help li{margin:4px 0}.help p{margin:8px 0}
+details.paste{margin-top:8px}details.paste summary{padding:12px;text-align:center;border-radius:10px;background:var(--card);list-style:none;cursor:pointer;font-weight:600}details.paste summary::-webkit-details-marker{display:none}
+textarea{width:100%;box-sizing:border-box;height:140px;margin-top:8px;font:13px ui-monospace,monospace;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.btn{width:100%;margin-top:6px;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
 .load{display:block;margin-top:20px;padding:14px;text-align:center;border-radius:10px;background:#0a84ff;color:#fff;font-weight:700;font-size:1.05em;box-shadow:0 2px 8px rgba(10,132,255,.4);cursor:pointer}
 </style></head><body><main>
 <nav role="tablist"><button role="tab" id="t0">Liste</button><button role="tab" id="t1">Suche</button></nav>
@@ -46,13 +49,16 @@ p{color:var(--mut)}
 <p><b>Android</b></p>
 <ol><li>Diese Seite im Browser öffnen.</li><li>Oben rechts auf das <b>Menü ⋮</b> tippen.</li><li><b>Zum Startbildschirm hinzufügen</b> (oder <b>App installieren</b>) wählen.</li><li>App ab jetzt über das Symbol öffnen.</li></ol>
 <h2>2. Nummern laden (einmalig)</h2>
-<ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen.</li></ol>
+<ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen (Endung egal, auch .txt).</li></ol>
+<p><b>Android/WhatsApp:</b> Lässt sich die Datei nicht speichern oder auswählen, sie mit einem Texteditor öffnen (oder den Inhalt als Nachricht schicken lassen), alles kopieren und unten unter <b>Nummern als Text einfügen</b> einfügen.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
 <section id="v0"><table><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table></section>
 <section id="v1" hidden><input id="q" type="search" placeholder="Fachbereich, Station oder Nummer" autocomplete="off" aria-label="Suche"><div id="res"></div></section>
-<label class="load">Nummerndatei laden (.json)<input id="file" type="file" accept=".json,application/json" hidden></label><p id="msg" role="status"></p>
+<label class="load">Nummerndatei laden<input id="file" type="file" hidden></label>
+<details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
+<p id="msg" role="status"></p>
 </main>
 <script>
 let D=[];
@@ -79,12 +85,21 @@ $('t0').onclick=()=>tab(0,true);$('t1').onclick=()=>tab(1,true);
 $('q').oninput=search;
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=clean(d)}catch(e){}
 render();
+function load(t){
+  let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
+  if(!valid(d))return'Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
+  D=clean(d);render();
+  try{localStorage.setItem('st-data',JSON.stringify(d));return d.length+' Einträge gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+}
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;D=clean(d);render();
-    try{localStorage.setItem('st-data',JSON.stringify(d));$('msg').textContent=d.length+' Einträge gespeichert.'}catch(x){$('msg').textContent='Geladen, aber nicht gespeichert.'}
-  }catch(x){$('msg').textContent='Datei nicht lesbar.'}
+  try{$('msg').textContent=load(await f.text())}catch(x){$('msg').textContent='Datei nicht lesbar.'}
   e.target.value='';
+};
+$('take').onclick=()=>{
+  const t=$('txt').value;if(!t.trim()){$('msg').textContent='Textfeld ist leer.';return}
+  const m=load(t);$('msg').textContent=m;
+  if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
 };
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let last=0;try{last=+localStorage.getItem('st-tab')||0}catch(e){}

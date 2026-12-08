@@ -1,1 +1,27 @@
-# telefonliste
+# Stationstelefone
+
+iPhone-Web-App, um Stationstelefone schnell zu finden.
+
+- **Liste:** alle Stationen mit Bereich, Mobil- und Tresennummer, farbig nach Bereich.
+- **Suche:** nach Station, Fachbereich oder Nummer (mehrere Wörter möglich).
+
+App: https://avaratis88.github.io/telefonliste/
+
+## Installation am iPhone (Chrome)
+
+1. Den Link oben in Chrome öffnen.
+2. Oben rechts auf das **Teilen-Symbol** tippen.
+3. **Zum Home-Bildschirm** wählen und bestätigen.
+4. Die App ab jetzt über das Symbol auf dem Home-Bildschirm öffnen.
+
+## Nummern laden (einmalig)
+
+1. Die Nummerndatei (`.json`) vom Eigentümer der App besorgen und in der Dateien-App speichern.
+2. Die App **vom Home-Bildschirm** öffnen und unten auf **Nummerndatei laden** tippen.
+3. Die JSON-Datei auswählen. Die Meldung „… Einträge gespeichert.“ bestätigt den Import.
+
+Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Datei deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut laden.
+
+## Datenschutz
+
+Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die Web-Seite enthält nur die leere App; die Nummerndatei wird separat vom Eigentümer weitergegeben. Bitte die Datei nicht öffentlich teilen.

@@ -7,9 +7,9 @@ iPhone-Web-App, um Stationstelefone schnell zu finden.
 
 App: https://avaratis88.github.io/telefonliste/
 
-## Installation am iPhone (Chrome)
+## Installation am iPhone (Browser)
 
-1. Den Link oben in Chrome öffnen.
+1. Den Link oben im Browser öffnen.
 2. Oben rechts auf das **Teilen-Symbol** tippen.
 3. **Zum Home-Bildschirm** wählen und bestätigen.
 4. Die App ab jetzt über das Symbol auf dem Home-Bildschirm öffnen.

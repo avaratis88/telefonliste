@@ -33,9 +33,19 @@ input{width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border:2
 .nums{display:flex;gap:12px}.nums span{flex:1;font-size:21px;font-weight:600;user-select:all}
 .nums small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
 p{color:var(--mut)}
+.help{margin-top:8px;padding:4px 14px;border-radius:10px;background:var(--card)}.help h2{font-size:17px;margin:10px 0 4px}.help ol{margin:4px 0;padding-left:20px}.help li{margin:4px 0}.help p{margin:8px 0}
 .load{display:block;margin-top:20px;padding:12px;text-align:center;border-radius:8px;background:var(--card)}
 </style></head><body><main>
 <nav role="tablist"><button role="tab" id="t0">Liste</button><button role="tab" id="t1">Suche</button></nav>
+<div id="help" class="help" hidden>
+<h2>Kurzanleitung</h2>
+<p>Stationstelefone schnell finden: Reiter <b>Liste</b> zeigt alle Stationen, Reiter <b>Suche</b> findet Station, Fachbereich oder Nummer.</p>
+<h2>1. Zum Home-Bildschirm</h2>
+<ol><li>Diese Seite in Chrome öffnen.</li><li>Oben rechts auf das <b>Teilen-Symbol</b> tippen.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>App ab jetzt über das Symbol öffnen.</li></ol>
+<h2>2. Nummern laden (einmalig)</h2>
+<ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen.</li></ol>
+<p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
+</div>
 <section id="v0"><table><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table></section>
 <section id="v1" hidden><input id="q" type="search" placeholder="Fachbereich, Station oder Nummer" autocomplete="off" aria-label="Suche"><div id="res"></div></section>
 <label class="load">Nummerndatei laden<input id="file" type="file" accept=".json,application/json" hidden></label><p id="msg" role="status"></p>
@@ -47,7 +57,7 @@ const $=id=>document.getElementById(id);
 const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[\s\-.\/]/g,'');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const valid=d=>Array.isArray(d)&&d.length&&d.every(r=>Array.isArray(r)&&r.length===6&&r.every(x=>typeof x==='string'));
-function render(){$('list').innerHTML=D.map(r=>`<tr><td class="st ${r[4]}">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');search()}
+function render(){$('help').hidden=D.length>0;$('list').innerHTML=D.map(r=>`<tr><td class="st ${r[4]}">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');search()}
 function search(){
   const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);
   if(!words.length){$('res').innerHTML='<p>Station, Fachbereich oder Nummer eingeben.</p>';return}
@@ -65,7 +75,6 @@ $('t0').onclick=()=>tab(0,true);$('t1').onclick=()=>tab(1,true);
 $('q').oninput=search;
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=clean(d)}catch(e){}
 render();
-if(!D.length)$('msg').textContent='Noch keine Nummern geladen.';
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;D=clean(d);render();

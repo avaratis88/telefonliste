@@ -34,7 +34,7 @@ input{width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border:2
 .nums small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
 p{color:var(--mut)}
 .help{margin-top:8px;padding:4px 14px;border-radius:10px;background:var(--card)}.help h2{font-size:17px;margin:10px 0 4px}.help ol{margin:4px 0;padding-left:20px}.help li{margin:4px 0}.help p{margin:8px 0}
-.load{display:block;margin-top:20px;padding:12px;text-align:center;border-radius:8px;background:var(--card)}
+.load{display:block;margin-top:20px;padding:14px;text-align:center;border-radius:10px;background:#0a84ff;color:#fff;font-weight:700;font-size:1.05em;box-shadow:0 2px 8px rgba(10,132,255,.4);cursor:pointer}
 </style></head><body><main>
 <nav role="tablist"><button role="tab" id="t0">Liste</button><button role="tab" id="t1">Suche</button></nav>
 <div id="help" class="help" hidden>
@@ -48,7 +48,7 @@ p{color:var(--mut)}
 </div>
 <section id="v0"><table><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table></section>
 <section id="v1" hidden><input id="q" type="search" placeholder="Fachbereich, Station oder Nummer" autocomplete="off" aria-label="Suche"><div id="res"></div></section>
-<label class="load">Nummerndatei laden<input id="file" type="file" accept=".json,application/json" hidden></label><p id="msg" role="status"></p>
+<label class="load">Nummerndatei laden (.json)<input id="file" type="file" accept=".json,application/json" hidden></label><p id="msg" role="status"></p>
 </main>
 <script>
 let D=[];

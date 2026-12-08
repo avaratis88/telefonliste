@@ -3,7 +3,7 @@
 iPhone-Web-App, um Stationstelefone schnell zu finden.
 
 - **Liste:** alle Stationen mit Bereich, Mobil- und Tresennummer, farbig nach Bereich.
-- **Suche:** nach Station, Fachbereich oder Nummer (mehrere Wörter möglich).
+- **Suche:** Suchfeld oben über der Liste, filtert beim Tippen nach Station, Fachbereich, Suchwort oder Nummer (mehrere Wörter möglich), inklusive Ärzte vom Dienst und weitere Rufnummern; × löscht die Suche.
 - **Ärzte vom Dienst:** Arztbereitschaft je Klinik (Mo–Fr und Wochenende mit Uhrzeit) plus weitere Rufnummern, in der Liste unter den Stationen und in der Suche.
 
 App: https://avaratis88.github.io/telefonliste/

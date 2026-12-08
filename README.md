@@ -33,6 +33,10 @@ App: https://avaratis88.github.io/telefonliste/
 
 Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Datei deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut laden.
 
+## Eigene Nummern hinzufügen
+
+Über den blauen **+**-Button unten rechts lassen sich eigene Einträge anlegen (Station/Name, Bereich, Mobil, Tresen, optional Farbe). Sie erscheinen in Liste und Suche mit dem Vermerk **eigen**. Antippen öffnet sie zum Bearbeiten oder Löschen. Eigene Einträge liegen getrennt von der Nummerndatei im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
+
 ## Datenschutz
 
 Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die Web-Seite enthält nur die leere App; die Nummerndatei wird separat vom Eigentümer weitergegeben. Bitte die Datei nicht öffentlich teilen.

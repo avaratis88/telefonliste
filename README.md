@@ -35,7 +35,7 @@ Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren au
 
 ## Eigene Nummern hinzufügen
 
-Über den blauen **+**-Button unten rechts lassen sich eigene Einträge anlegen (Station/Name, Bereich, Mobil, Tresen, optional Farbe). Sie erscheinen in Liste und Suche mit dem Vermerk **eigen**. Antippen öffnet sie zum Bearbeiten oder Löschen. Eigene Einträge liegen getrennt von der Nummerndatei im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
+Über den blauen Button **+ Eigene Nummer** unten rechts lassen sich eigene Einträge anlegen (Station/Name, Bereich, Mobil, Tresen, optional Farbe). Sie erscheinen in Liste und Suche mit dem Vermerk **eigen**. Antippen öffnet sie zum Bearbeiten oder Löschen. Eigene Einträge liegen getrennt von der Nummerndatei im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
 
 ## Datenschutz
 

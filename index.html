@@ -39,7 +39,7 @@ textarea{width:100%;box-sizing:border-box;height:140px;margin-top:8px;font:13px 
 .btn{width:100%;margin-top:6px;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
 .own{font-size:10px;font-weight:600;opacity:.8;display:block}
 tr.mine,.hit.mine{cursor:pointer}.st.n{background:var(--card);color:var(--fg)}
-.fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border:0;border-radius:50%;background:#0a84ff;color:#fff;font:400 34px/1 system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:3}
+.fab svg{width:22px;height:22px;flex:none}.fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));height:52px;padding:0 18px 0 14px;display:flex;align-items:center;gap:8px;border:0;border-radius:26px;background:#0a84ff;color:#fff;font:600 16px system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:3}
 dialog{width:min(92vw,420px);box-sizing:border-box;border:0;border-radius:14px;padding:16px;background:var(--bg);color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{margin:0 0 8px;font-size:18px;text-align:center}dialog label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}dialog input,dialog select{margin-top:2px;padding:9px;font-size:17px}
 dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -59,7 +59,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen (Endung egal, auch .txt).</li></ol>
 <p><b>Android/WhatsApp:</b> Lässt sich die Datei nicht speichern oder auswählen, sie mit einem Texteditor öffnen (oder den Inhalt als Nachricht schicken lassen), alles kopieren und unten unter <b>Nummern als Text einfügen</b> einfügen.</p>
 <h2>3. Eigene Nummern (optional)</h2>
-<p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert, lassen sich durch Antippen bearbeiten oder löschen und bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
+<p>Mit dem blauen Button <b>+ Eigene Nummer</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert, lassen sich durch Antippen bearbeiten oder löschen und bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
@@ -68,7 +68,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <label class="load">Nummerndatei laden<input id="file" type="file" hidden></label>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <p id="msg" role="status"></p>
-<button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen">+</button>
+<button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Eigene Nummer</button>
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dh">Eigener Eintrag</h2>
 <label>Station / Name<input id="f0" autocomplete="off" placeholder="z. B. B5 oder Labor"></label>

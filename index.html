@@ -38,7 +38,9 @@ details.paste{margin-top:8px}details.paste summary{padding:12px;text-align:cente
 textarea{width:100%;box-sizing:border-box;height:140px;margin-top:8px;font:13px ui-monospace,monospace;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
 .btn{width:100%;margin-top:6px;font:600 16px system-ui;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
 .own{font-size:10px;font-weight:600;opacity:.8;display:block}
-tr.mine,.hit.mine{cursor:pointer}.st.n{background:var(--card);color:var(--fg)}
+.ed{cursor:pointer}.hid{opacity:.45}.mod{font-size:10px;font-weight:600;opacity:.8;display:block}
+.tog{display:block;margin:14px auto 0;padding:8px 14px;border:0;border-radius:8px;background:var(--card);color:var(--mut);font:600 14px system-ui}
+dialog textarea{height:auto;font:16px system-ui;margin-top:2px}.st.n{background:var(--card);color:var(--fg)}
 .fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border:0;border-radius:50%;background:#0a84ff;color:#fff;font:400 34px/1 system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:3}
 dialog{width:min(92vw,420px);box-sizing:border-box;border:0;border-radius:14px;padding:16px;background:var(--bg);color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{margin:0 0 8px;font-size:18px;text-align:center}dialog label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}dialog input,dialog select{margin-top:2px;padding:9px;font-size:17px}
@@ -63,8 +65,9 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <ol><li>Nummerndatei (.json) vom Eigentümer in der Dateien-App speichern.</li><li>In der App vom Home-Bildschirm unten auf <b>Nummerndatei laden</b> tippen und die Datei wählen (Endung egal, auch .txt).</li></ol>
 <p><b>Android/WhatsApp:</b> Lässt sich die Datei nicht speichern oder auswählen, sie mit einem Texteditor öffnen (oder den Inhalt als Nachricht schicken lassen), alles kopieren und unten unter <b>Nummern als Text einfügen</b> einfügen.</p>
 <p><b>Ärzte vom Dienst:</b> Die Gesamtdatei enthält auch die Arztbereitschaft. Sie erscheint in der Liste unter den Stationen und ist durchsuchbar. Eine reine Dienstdatei lässt sich genauso laden; die Stationen bleiben dabei erhalten.</p>
-<h2>3. Eigene Nummern (optional)</h2>
-<p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert, lassen sich durch Antippen bearbeiten oder löschen und bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
+<h2>3. Nummern anpassen (optional)</h2>
+<p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
+<p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
@@ -82,12 +85,26 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <label>Farbe<select id="f4"><option value="n">Keine</option><option value="g">Grün</option><option value="r">Rot</option><option value="o">Gelb</option><option value="s">Lachs</option><option value="p">Lila</option><option value="b">Hellblau</option></select></label>
 <p id="fm" role="status" style="margin:8px 0 0;text-align:center"></p>
 <div class="row"><button type="button" class="btn sec" id="cancel">Abbrechen</button><button type="submit" class="btn" id="save">Speichern</button></div>
+<button type="button" class="btn sec" id="rst" hidden>Zurücksetzen auf Original</button>
+<button type="button" class="btn sec" id="hide" hidden>Ausblenden</button>
 <button type="button" class="btn del" id="del" hidden>Löschen</button>
+</form></dialog>
+<dialog id="dlg2"><form id="frm2" method="dialog">
+<h2>Eintrag bearbeiten</h2>
+<label id="g0l">Klinik<input id="g0" autocomplete="off"></label>
+<label>Hinweis (optional)<input id="g1" autocomplete="off"></label>
+<label id="g2l">Mo–Fr<textarea id="g2" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+<label id="g3l">Wochenende (leer = rund um die Uhr wie Mo–Fr)<textarea id="g3" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+<p style="margin:4px 0 0;font-size:12px">Je Zeile: Uhrzeit, Leerzeichen, Nummer (z. B. <i>08:00–16:30 -12345</i>). Ohne Uhrzeit nur die Nummer.</p>
+<label>Farbe<select id="g4"><option value="">Automatisch</option><option value="n">Keine</option><option value="l">Violett</option><option value="g">Grün</option><option value="r">Rot</option><option value="o">Gelb</option><option value="s">Lachs</option><option value="p">Lila</option><option value="b">Hellblau</option></select></label>
+<p id="gm" role="status" style="margin:8px 0 0;text-align:center"></p>
+<div class="row"><button type="button" class="btn sec" id="cancel2">Abbrechen</button><button type="submit" class="btn">Speichern</button></div>
+<button type="button" class="btn sec" id="rst2" hidden>Zurücksetzen auf Original</button>
+<button type="button" class="btn sec" id="hide2">Ausblenden</button>
 </form></dialog>
 </main>
 <script>
-let D=[],O=[],E=-1,N={dienst:[],weitere:[]};
-const clean=d=>d.map(r=>r.map(esc));
+let D=[],O=[],N={dienst:[],weitere:[]},M={},SH=false,E=null;
 const $=id=>document.getElementById(id);
 const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[\s\-.\/]/g,'');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -96,24 +113,42 @@ const vz=z=>Array.isArray(z)&&z.length&&z.every(x=>Array.isArray(x)&&x.length===
 const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
 const zl=z=>z.map(([t,n])=>`<span class="z">${t?`<i>${esc(t)}</i>`:''}<b>${esc(n).replace(/\//g,'/<wbr>')}</b></span>`).join('');
 const dc=(e,i)=>e.c?esc(e.c):i%2?'n':'l';
+const GL={d:'dienst',w:'weitere'};
+const key=(g,i)=>g==='s'?'s:'+D[i][0]:g+':'+N[GL[g]][i].k;
+const orig=(g,i)=>g==='s'?D[i].slice(0,5):N[GL[g]][i];
+const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
+const cls=x=>` ed${x.f==='ausgeblendet'?' hid':''}" data-r="${x.ref}`;
+function st(){
+  const a=[];
+  D.forEach((r,i)=>{const m=M[key('s',i)];if(m&&m.x&&!SH)return;a.push({r:m&&m.v?[...m.v,r[5]]:r,ref:'s'+i,f:m?(m.x?'ausgeblendet':'geändert'):''})});
+  O.forEach((r,i)=>a.push({r:[...r.slice(0,5),r[5]||''],ref:'o'+i,f:'eigen'}));
+  return a;
+}
+function dn(g){
+  return N[GL[g]].map((e,i)=>{const m=M[key(g,i)];if(m&&m.x&&!SH)return null;return{e:m&&m.v?{...m.v,s:e.s}:e,ref:g+i,f:m?(m.x?'ausgeblendet':'geändert'):''}}).filter(Boolean);
+}
 function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>'){
   if(!a.length)return'';
-  return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((e,i)=>`<tr><td class="k st ${dc(e,i)}">${esc(e.k)}${e.h?`<small>${esc(e.h)}</small>`:''}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`).join('')+'</tbody></table>';
+  return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${esc(e.k)}${e.h?`<small>${esc(e.h)}</small>`:''}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
 }
-const DN=()=>N.dienst.map(e=>[e,'Dienst']).concat(N.weitere.map(e=>[e,'Weitere']));
-const ALL=()=>D.concat(O.map((r,i)=>[...r.slice(0,5).map(esc),esc(r[5]||''),i]));
-const tag=r=>r.length>6?'<span class="own">eigen</span>':'';
-const mine=r=>r.length>6?` mine" data-i="${r[6]}`:'';
-function render(){$('help').hidden=D.length+N.dienst.length+N.weitere.length>0;$('dn').innerHTML=dtab(N.dienst,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(N.weitere,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>');$('list').innerHTML=ALL().map(r=>`<tr class="${mine(r)}"><td class="st ${r[4]}">${r[0]}${tag(r)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');search()}
+function render(){
+  $('help').hidden=D.length+N.dienst.length+N.weitere.length>0;
+  const nh=Object.values(M).filter(m=>m.x).length;
+  $('dn').innerHTML=dtab(dn('d'),'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(dn('w'),'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+(nh||SH?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
+  $('list').innerHTML=st().map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${r[0]}${flag(x.f)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
+  search();
+}
 function search(){
   const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);
   if(!words.length){$('res').innerHTML='<p>Station, Fachbereich oder Nummer eingeben.</p>';return}
-  const hits=ALL().filter(r=>{const f=[r[0],r[1],r[2],r[3],...r[5].split(' ')].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
-  const rank=r=>norm(r[1]).startsWith(words[0])?0:1;
+  const vis=x=>x.f!=='ausgeblendet';
+  const hits=st().filter(vis).filter(({r})=>{const f=[r[0],r[1],r[2],r[3],...r[5].split(' ')].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
+  const rank=x=>norm(x.r[1]).startsWith(words[0])?0:1;
   hits.sort((a,b)=>rank(a)-rank(b));
-  const dh=DN().filter(([e])=>{const f=[e.k,...(e.s||'').split(' '),...e.mf.flat(),...(e.we||[]).flat()].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
+  const dh=dn('d').map(x=>[x,'Dienst']).concat(dn('w').map(x=>[x,'Weitere'])).filter(([x])=>vis(x)).filter(([{e}])=>{const f=[e.k,...(e.s||'').split(' '),...e.mf.flat(),...(e.we||[]).flat()].map(norm);return words.every(w=>f.some(x=>x.includes(w)))});
   const zs=e=>e.we?`<span><small>Mo–Fr</small>${zl(e.mf)}</span><span><small>Wochenende</small>${zl(e.we)}</span>`:`<span>${zl(e.mf)}</span>`;
-  $('res').innerHTML=hits.map(r=>`<div class="hit${mine(r)}"><span class="st ${r[4]}">${r[0]}${tag(r)}</span><div><b>${r[1]}</b><div class="nums" style="padding:0"><span><small>Mobil</small>${r[2]}</span><span><small>Tresen</small>${r[3]}</span></div></div></div>`).join('')+dh.map(([e,g])=>`<div class="hit"><span class="st ${e.c?esc(e.c):'l'}">${g}</span><div><b>${esc(e.k)}</b>${e.h?`<small class="h">${esc(e.h)}</small>`:''}<div class="zs">${zs(e)}</div></div></div>`).join('')||'<p>Kein Treffer.</p>';
+  $('res').innerHTML=hits.map(x=>{const r=x.r.map(esc);return`<div class="hit${cls(x)}"><span class="st ${r[4]}">${r[0]}${flag(x.f)}</span><div><b>${r[1]}</b><div class="nums" style="padding:0"><span><small>Mobil</small>${r[2]}</span><span><small>Tresen</small>${r[3]}</span></div></div></div>`}).join('')+dh.map(([x,g])=>{const e=x.e;return`<div class="hit${cls(x)}"><span class="st ${e.c?esc(e.c):'l'}">${g}${flag(x.f)}</span><div><b>${esc(e.k)}</b>${e.h?`<small class="h">${esc(e.h)}</small>`:''}<div class="zs">${zs(e)}</div></div></div>`}).join('')||'<p>Kein Treffer.</p>';
 }
 function tab(i,user){
   [0,1].forEach(n=>{$('v'+n).hidden=n!==i;$('t'+n).setAttribute('aria-selected',n===i)});
@@ -122,30 +157,62 @@ function tab(i,user){
 }
 $('t0').onclick=()=>tab(0,true);$('t1').onclick=()=>tab(1,true);
 $('q').oninput=search;
-try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=clean(d)}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-dienst'));if(d&&vd(d.dienst)&&vd(d.weitere))N=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.filter(r=>Array.isArray(r)&&r.length>=5&&r.every(x=>typeof x==='string'))}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
 render();
-const F=[0,1,2,3,4].map(n=>$('f'+n));
-function edit(i){
-  E=i;const r=i<0?['','','','','n']:O[i];
+const F=[0,1,2,3,4].map(n=>$('f'+n)),G=[0,1,2,3,4].map(n=>$('g'+n));
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){$('msg').textContent='Änderungen konnten nicht gespeichert werden.';return false}}
+const saveOwn=()=>store('st-own',O),saveMod=()=>store('st-mod',M);
+function setMod(k,m){if(m)M[k]=m;else delete M[k];saveMod();render()}
+function edit(ref){
+  E=ref;const g=ref[0],i=+ref.slice(1);
+  if(g==='d'||g==='w')return editD(g,i);
+  const m=g==='s'?M[key(g,i)]:null;
+  const r=g==='n'?['','','','','n']:g==='o'?O[i]:m&&m.v?m.v:D[i];
   F.forEach((f,n)=>f.value=r[n]||(n===4?'n':''));
-  $('dh').textContent=i<0?'Eigener Eintrag':'Eintrag bearbeiten';$('del').hidden=i<0;$('fm').textContent='';
+  $('dh').textContent=g==='n'?'Eigener Eintrag':'Eintrag bearbeiten';
+  $('del').hidden=g!=='o';$('rst').hidden=!m;$('hide').hidden=g!=='s';$('hide').textContent=m&&m.x?'Einblenden':'Ausblenden';$('fm').textContent='';
   $('dlg').showModal();
 }
-function saveOwn(){try{localStorage.setItem('st-own',JSON.stringify(O));return true}catch(e){$('msg').textContent='Eigene Einträge konnten nicht gespeichert werden.';return false}}
-$('add').onclick=()=>edit(-1);
-$('cancel').onclick=()=>$('dlg').close();
+const zt=z=>(z||[]).map(([t,n])=>(t?t+' ':'')+n).join('\n');
+const pz=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const j=l.lastIndexOf(' ');return j<0?['',l]:[l.slice(0,j).trim(),l.slice(j+1)]});
+function editD(g,i){
+  const m=M[key(g,i)],e=m&&m.v?m.v:orig(g,i);
+  G[0].value=e.k;G[1].value=e.h||'';G[2].value=zt(e.mf);G[3].value=zt(e.we);G[4].value=e.c||'';
+  $('g0l').firstChild.textContent=g==='d'?'Klinik':'Bereich';$('g2l').firstChild.textContent=g==='d'?'Mo–Fr':'Nummer(n)';$('g3l').style.display=g==='w'?'none':'';
+  $('rst2').hidden=!m;$('hide2').textContent=m&&m.x?'Einblenden':'Ausblenden';$('gm').textContent='';
+  $('dlg2').showModal();
+}
+$('add').onclick=()=>edit('n');
+$('cancel').onclick=()=>$('dlg').close();$('cancel2').onclick=()=>$('dlg2').close();
 $('frm').onsubmit=e=>{
-  const v=F.map(f=>f.value.trim());
+  const v=F.map(f=>f.value.trim()),g=E[0],i=+E.slice(1);
   if(!v[0]&&!v[1]){e.preventDefault();$('fm').textContent='Station oder Bereich angeben.';return}
   if(!v[2]&&!v[3]){e.preventDefault();$('fm').textContent='Mindestens eine Nummer angeben.';return}
+  if(g==='s'){const k=key(g,i),o=orig(g,i);setMod(k,v.every((x,n)=>x===o[n])&&!(M[k]&&M[k].x)?null:{...(M[k]&&M[k].x?{x:1}:{}),v});return}
   v.push('');
-  if(E<0)O.push(v);else O[E]=v;
+  if(g==='n')O.push(v);else O[i]=v;
   saveOwn();render();
 };
-$('del').onclick=()=>{if(E>=0&&confirm('Eintrag löschen?')){O.splice(E,1);saveOwn();render();$('dlg').close()}};
-document.addEventListener('click',e=>{const t=e.target.closest('.mine');if(t)edit(+t.dataset.i)});
+$('frm2').onsubmit=e=>{
+  const g=E[0],i=+E.slice(1),k=key(g,i),o=orig(g,i);
+  const v={k:G[0].value.trim(),mf:pz(G[2].value)};
+  if(!v.k){e.preventDefault();$('gm').textContent='Name angeben.';return}
+  if(!v.mf.length){e.preventDefault();$('gm').textContent='Mindestens eine Nummer angeben.';return}
+  const h=G[1].value.trim(),we=g==='d'?pz(G[3].value):[];
+  if(h)v.h=h;if(we.length)v.we=we;if(G[4].value)v.c=G[4].value;
+  const same=JSON.stringify([v.k,v.h,v.mf,v.we,v.c])===JSON.stringify([o.k,o.h,o.mf,o.we,o.c]);
+  const x=M[k]&&M[k].x?{x:1}:{};
+  setMod(k,same?(x.x?x:null):{...x,v});
+};
+function toggle(){const g=E[0],k=key(g,+E.slice(1)),m={...(M[k]||{})};if(m.x)delete m.x;else m.x=1;setMod(k,Object.keys(m).length?m:null)}
+$('hide').onclick=()=>{toggle();$('dlg').close()};$('hide2').onclick=()=>{toggle();$('dlg2').close()};
+const reset=d=>{if(confirm('Auf Original zurücksetzen? Eigene Änderungen an diesem Eintrag gehen verloren.')){setMod(key(E[0],+E.slice(1)),null);$(d).close()}};
+$('rst').onclick=()=>reset('dlg');$('rst2').onclick=()=>reset('dlg2');
+$('del').onclick=()=>{if(E[0]==='o'&&confirm('Eintrag löschen?')){O.splice(+E.slice(1),1);saveOwn();render();$('dlg').close()}};
+document.addEventListener('click',e=>{const t=e.target.closest('.ed');if(t)edit(t.dataset.r)});
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
@@ -156,7 +223,7 @@ function load(t){
     if(d.dienst!==undefined||d.weitere!==undefined){const a=d.dienst||[],b=d.weitere||[];if(!vd(a)||!vd(b))return bad;dn={dienst:a,weitere:b}}
     if(!st&&!dn)return bad;
   }else return bad;
-  if(st)D=clean(st);if(dn)N=dn;render();
+  if(st)D=st;if(dn)N=dn;render();
   const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':''].filter(Boolean).join(' und ');
   try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
 }

@@ -26,13 +26,15 @@ App: https://avaratis88.github.io/telefonliste/
 
 ## Nummern laden (einmalig)
 
-1. Die Nummerndatei (`.json`) vom Eigentümer der App besorgen und in der Dateien-App speichern.
-2. Die App **vom Home-Bildschirm** öffnen und unten auf **Nummerndatei laden** tippen.
-3. Die Datei auswählen (die Endung ist egal, auch `.txt` geht). Die Meldung „… Einträge gespeichert.“ bestätigt den Import.
+**Empfohlen: Nummern als Text einfügen.**
 
-**Alternative: Nummern als Text einfügen.** Den kompletten Inhalt der Nummerndatei kopieren, in der App unter **Nummern als Text einfügen** einfügen und **Übernehmen** tippen. Das hilft vor allem auf Android, wenn WhatsApp die Datei nur öffnen statt speichern will: Datei mit einem Texteditor öffnen oder den Inhalt als Nachricht schicken lassen, dann alles kopieren.
+1. Den kompletten Inhalt der Nummerndatei kopieren, z. B. aus der Nachricht des Eigentümers oder nach Öffnen der Datei in einem Texteditor.
+2. Die App **vom Home-Bildschirm** öffnen und unten auf den blauen Button **Nummern als Text einfügen** tippen.
+3. Den Text einfügen und **Übernehmen** tippen. Die Meldung „… Einträge gespeichert.“ bestätigt den Import.
 
-Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Datei deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut laden.
+**Alternative: Nummerndatei laden.** Die Nummerndatei (`.json`) in der Dateien-App speichern, in der App unten auf **Nummerndatei laden (.json)** tippen und die Datei auswählen (die Endung ist egal, auch `.txt` geht).
+
+Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Nummern deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut einfügen bzw. laden.
 
 ## Ärzte vom Dienst
 

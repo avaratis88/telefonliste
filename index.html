@@ -67,7 +67,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <div class="nb" id="nb" hidden><span id="nbt" role="button" tabindex="0"></span><button type="button" id="nbx" aria-label="Hinweis schließen">×</button></div>
 <div id="help" class="help" hidden>
 <h2>Kurzanleitung</h2>
-<p>Nummern schnell finden: Die Liste zeigt alle Stationen. Das <b>Suchfeld</b> oben filtert sie beim Tippen nach Station, Fachbereich oder Nummer, auch Ärzte vom Dienst und weitere Rufnummern; das <b>×</b> löscht die Suche.</p>
+<p>Nummern schnell finden: Die Liste zeigt alle Stationen. Das <b>Suchfeld</b> oben filtert sie beim Tippen nach Station, Fachbereich oder Nummer, auch ÄrztInnen vom Dienst und weitere Rufnummern; das <b>×</b> löscht die Suche.</p>
 <h2>1. Anwendung zum Homebildschirm hinzufügen</h2>
 <p><b>iPhone</b></p>
 <ol><li>Diese Seite im Browser öffnen.</li><li>Oben rechts auf das <b>Teilen-Symbol</b> tippen.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>App ab jetzt über das Symbol öffnen.</li></ol>
@@ -77,11 +77,11 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p><b>Empfohlen: als Text einfügen</b></p>
 <ol><li>Den kompletten Inhalt der Nummerndatei kopieren (z. B. aus der Nachricht des Eigentümers oder nach Öffnen der Datei in einem Texteditor).</li><li>In der App vom Home-Bildschirm unten auf den blauen Button <b>Nummern als Text einfügen</b> tippen, einfügen und <b>Übernehmen</b> tippen.</li></ol>
 <p><b>Alternative:</b> Nummerndatei in der Dateien-App speichern, unten auf <b>Nummerndatei laden (.json)</b> tippen und die Datei wählen (Endung egal, auch .txt).</p>
-<p><b>Ärzte vom Dienst:</b> Die Gesamtdatei enthält auch die Arztbereitschaft. Sie erscheint in der Liste unter den Stationen und ist durchsuchbar. Eine reine Dienstdatei lässt sich genauso laden; die Stationen bleiben dabei erhalten.</p>
-<p><b>DECT-Liste Anästhesie:</b> Enthält die Gesamtdatei auch die DECT-Liste (Dienste, Ärztinnen und Ärzte, OP-Säle, Ambulanz, IMC/Intensiv), steht sie als eigener Abschnitt ganz unten und ist über das Suchfeld nach Name, Funktion oder Nummer durchsuchbar. Einträge mit <b>⚠</b> sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer) und sollten geprüft werden. Der gelbe Button <b>⚠ … zu prüfen</b> unter dem Suchfeld listet sie alle auf; dort lassen sie sich bearbeiten oder mit <b>Geprüft</b> als erledigt markieren.</p>
+<p><b>ÄrztInnen vom Dienst:</b> Die Gesamtdatei enthält auch die Arztbereitschaft. Sie erscheint in der Liste unter den Stationen und ist durchsuchbar. Eine reine Dienstdatei lässt sich genauso laden; die Stationen bleiben dabei erhalten.</p>
+<p><b>DECT-Liste Anästhesie:</b> Enthält die Gesamtdatei auch die DECT-Liste (Dienste, ÄrztInnen, OP-Säle, Ambulanz, IMC/Intensiv), steht sie als eigener Abschnitt ganz unten und ist über das Suchfeld nach Name, Funktion oder Nummer durchsuchbar. Einträge mit <b>⚠</b> sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer) und sollten geprüft werden. Der gelbe Button <b>⚠ … zu prüfen</b> unter dem Suchfeld listet sie alle auf; dort lassen sie sich bearbeiten oder mit <b>Geprüft</b> als erledigt markieren.</p>
 <h2>3. Nummern anpassen (optional)</h2>
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
-<p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
+<p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, ÄrztInnen vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
 <p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
 <p><b>Schnellzugriff:</b> Die Leiste unter dem Suchfeld springt direkt zu den Abschnitten; der runde Pfeil <b>↓</b> über dem + springt ganz nach unten, unten angekommen mit <b>↑</b> wieder nach oben.</p>
@@ -93,7 +93,8 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
 <h3>09.12.2026</h3><ul>
-<li><b>Schnellzugriff:</b> Leiste unter dem Suchfeld springt direkt zu Favoriten, Stationen, Ärzten vom Dienst, Weiteren, DECT und Neu (Neuerungen); der runde Pfeil unten rechts springt ganz nach unten (und wieder nach oben).</li>
+<li><b>Schnellzugriff:</b> Leiste unter dem Suchfeld springt direkt zu Favoriten, Stationen, ÄrztInnen vom Dienst, Weiteren, DECT und Neu (Neuerungen); der runde Pfeil unten rechts springt ganz nach unten (und wieder nach oben).</li>
+<li><b>ÄrztInnen:</b> Schnellzugriff und Überschriften gegendert.</li>
 <li><b>Hinweis auf Neuerungen</b> oben unter dem Suchfeld, bis er weggetippt wird.</li>
 <li><b>Favoriten:</b> mit ☆ anpinnen, erscheinen oben unter ★ Favoriten.</li>
 <li><b>„Daten geladen am“</b> zeigt unter den Lade-Buttons, wann die Nummern zuletzt geladen wurden.</li>
@@ -105,7 +106,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <li><b>Nummern als Text einfügen</b> ist jetzt der Hauptweg zum Laden.</li>
 <li><b>Suchfeld</b> oben filtert die ganze Liste beim Tippen.</li>
 <li><b>Alle Einträge bearbeitbar:</b> ändern, ausblenden, zurücksetzen.</li>
-<li><b>Ärzte vom Dienst</b> und weitere Rufnummern unter den Stationen.</li>
+<li><b>ÄrztInnen vom Dienst</b> und weitere Rufnummern unter den Stationen.</li>
 <li><b>Eigene Nummern</b> über das blaue +.</li>
 </ul></details>
 <button class="fab2" id="end" type="button" aria-label="Ganz nach unten" hidden>↓</button>
@@ -180,7 +181,7 @@ function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>',id
 function flagged(){
   const z=[],add=(g,i,name,sub,nums,h)=>{const t=wt(g,i,h);if(t)z.push({ref:g+i,k:hk(g,i),name,sub,nums,t})};
   D.forEach((r0,i)=>{const m=M[key('s',i)],r=m&&m.v?m.v:r0;add('s',i,r[0]+' '+r[1],'Station',[r[2],r[3]].filter(Boolean).join(' / '))});
-  ['d','w'].forEach(g=>N[GL[g]].forEach((e0,i)=>{const m=M[key(g,i)],e=m&&m.v?m.v:e0;add(g,i,e.k,g==='d'?'Arzt vom Dienst':'Weitere Rufnummern',e.mf.map(z=>z[1]).join(' / '),e.h)}));
+  ['d','w'].forEach(g=>N[GL[g]].forEach((e0,i)=>{const m=M[key(g,i)],e=m&&m.v?m.v:e0;add(g,i,e.k,g==='d'?'ÄrztIn vom Dienst':'Weitere Rufnummern',e.mf.map(z=>z[1]).join(' / '),e.h)}));
   X.forEach((e0,i)=>{const m=M[key('e',i)],e=m&&m.v?m.v:e0;add('e',i,e.k,'DECT · '+e0.g+(e.f?' · '+e.f:''),e.mf.map(z=>(z[0]?z[0]+' ':'')+z[1]).join(' / '),e.h)});
   return z;
 }
@@ -199,7 +200,7 @@ function etab(a){
 function ftab(){
   const all=[];
   st().forEach(x=>{const r=x.r;all.push({ref:x.ref,c:r[4]||'n',k:r[0],sub:r[1],z:[['Mobil',r[2]],['Tresen',r[3]]].filter(z=>z[1]&&z[1]!=='–')})});
-  [['d','Arzt vom Dienst'],['w','Weitere Rufnummern']].forEach(([g,t])=>dn(g).forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:t+(x.e.we?' · Mo–Fr':''),z:x.e.mf,we:x.e.we})));
+  [['d','ÄrztIn vom Dienst'],['w','Weitere Rufnummern']].forEach(([g,t])=>dn(g).forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:t+(x.e.we?' · Mo–Fr':''),z:x.e.mf,we:x.e.we})));
   dn('e').forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:'DECT'+(x.e.f?' · '+x.e.f:''),z:x.e.mf}));
   const by={};all.forEach(a=>{const k=fk(a.ref);if(FV[k])by[k]=a});
   const a=Object.keys(FV).map(k=>by[k]).filter(Boolean);
@@ -223,10 +224,10 @@ function render(){
   const A=fd('d'),B=fd('w'),C=dn('e').filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.f||'',x.e.g,x.e.h||'',...x.e.mf.flat()],w)));
   $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length+C.length>0;
   const nh=Object.values(M).filter(m=>m.x).length;
-  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft',undefined,'j-d')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>','j-w')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  $('dn').innerHTML=dtab(A,'ÄrztInnen vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft',undefined,'j-d')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>','j-w')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
   requestAnimationFrame(endBtn);
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
-  const J=[['j-f','★'],['tbl','Stationen'],['j-d','Ärzte'],['j-w','Weitere'],['j-e','DECT']].filter(([i])=>i==='tbl'?S.length:$(i));J.push(['news','Neu']);
+  const J=[['j-f','★'],['tbl','Stationen'],['j-d','ÄrztInnen'],['j-w','Weitere'],['j-e','DECT']].filter(([i])=>i==='tbl'?S.length:$(i));J.push(['news','Neu']);
   $('jb').hidden=false;$('jb').innerHTML=J.map(([i,t])=>`<button type="button" data-j="${i}">${t}</button>`).join('');
   $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${star(x.ref)}${r[0]}${flag(x.f)}</td><td>${r[1]}${x.ref[0]==='s'?wr(wt('s',+x.ref.slice(1))):''}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }

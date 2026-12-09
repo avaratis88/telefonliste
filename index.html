@@ -77,7 +77,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <h2>3. Nummern anpassen (optional)</h2>
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
-<p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
+<p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
 <p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
@@ -218,7 +218,12 @@ try{const d=+localStorage.getItem('st-loaded');if(d>0)LD=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
 render();
 const F=[0,1,2,3,4].map(n=>$('f'+n)),G=[0,1,2,3,4].map(n=>$('g'+n));
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){$('msg').textContent='Änderungen konnten nicht gespeichert werden.';return false}}
+function idb(f){try{const r=indexedDB.open('st-backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{try{f(r.result)}catch(e){}}}catch(e){}}
+function bk(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('st-'))o[k]=localStorage.getItem(k)}}catch(e){return}idb(db=>db.transaction('kv','readwrite').objectStore('kv').put(o,'ls'))}
+function restore(){idb(db=>{const q=db.transaction('kv').objectStore('kv').get('ls');q.onsuccess=()=>{const o=q.result;if(!o)return bk();let n=0;try{for(const k in o)if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k]);n++}}catch(e){return}if(n&&!sessionStorage.getItem('st-rs')){sessionStorage.setItem('st-rs','1');location.reload()}else bk()}})}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist())}catch(e){}
+restore();
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));bk();return true}catch(e){$('msg').textContent='Änderungen konnten nicht gespeichert werden.';return false}}
 const saveOwn=()=>store('st-own',O),saveMod=()=>store('st-mod',M);
 function setMod(k,m){if(m)M[k]=m;else delete M[k];saveMod();render()}
 function edit(ref){
@@ -285,7 +290,7 @@ function load(t){
   }else return bad;
   if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}LD=Date.now();render();
   const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':'',xd?xd.length+' DECT-Einträge':'',hw?Object.keys(hw).length+' Prüfhinweise':''].filter(Boolean).join(' und ');
-  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}localStorage.setItem('st-loaded',String(LD));return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}localStorage.setItem('st-loaded',String(LD));bk();return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;

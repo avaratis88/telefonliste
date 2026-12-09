@@ -63,6 +63,10 @@ Mit dem **☆** neben dem Namen (Stationen, Ärzte vom Dienst, weitere Rufnummer
 
 Unten unter den Lade-Buttons steht **Daten geladen am …** mit Datum und Uhrzeit des letzten erfolgreichen Ladens der Nummerndatei. Bei Daten, die vor diesem Update geladen wurden, erscheint die Angabe erst nach dem nächsten Laden.
 
+## Schutz vor Datenverlust
+
+Die App fordert beim Start dauerhaften Speicher an (`navigator.storage.persist()`), damit der Browser die Daten nicht von sich aus aufräumt. Zusätzlich spiegelt sie alle App-Daten (Nummern, eigene Einträge, Änderungen, Favoriten, Prüfstatus) nach jeder Änderung in eine IndexedDB-Kopie. Fehlt beim Start etwas im normalen Speicher, wird es aus dieser Kopie wiederhergestellt. Löscht man im Browser ausdrücklich alle Website-Daten oder entfernt die App vom Home-Bildschirm, sind beide Kopien weg; dann die Nummerndatei neu laden.
+
 ## Datenschutz
 
 Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die Web-Seite enthält nur die leere App; die Nummerndatei wird separat vom Eigentümer weitergegeben. Bitte die Datei nicht öffentlich teilen.

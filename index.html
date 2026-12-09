@@ -54,6 +54,9 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .hit .zs{display:flex;gap:12px;margin-top:4px}.hit .zs>span{flex:1}.hit .zs small{display:block;font-size:11px;color:var(--mut)}
 .chip{display:block;margin:6px auto 0;padding:7px 14px;border:0;border-radius:16px;background:#f4b01e;color:#111;font:600 14px system-ui}.chip.on{background:#111;color:#fff}.zc small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}.zc .row{margin-top:6px}.zc .btn{margin-top:0}
 .dh.gh{margin:14px 0 4px;font-size:14px;color:var(--mut)}table.de th:first-child{width:46%}td.k small.u{font-weight:600;opacity:1}.de .z b{font-size:15px}
+.fv{display:inline-block;min-width:28px;padding:4px 2px;border:0;background:none;color:inherit;font:400 18px/1 system-ui;opacity:.55;cursor:pointer;vertical-align:middle}.fv.on{opacity:1;color:#f4b01e;text-shadow:0 0 1px #000}
+.fvh{margin:6px 0 2px;font-size:14px;text-align:center;color:var(--mut)}.hit.fc{align-items:stretch}.hit.fc .st{width:auto;min-width:62px;max-width:34%;padding:6px;white-space:normal;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-align:center}.hit.fc .fv{align-self:center;margin-right:4px}.hit.fc .zs b{font-size:19px;font-weight:600;user-select:all}
+#ld{text-align:center;font-size:12px;margin:10px 0 0}
 .load{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button></div>
@@ -74,13 +77,14 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <h2>3. Nummern anpassen (optional)</h2>
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
-<p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Diese Anleitung verschwindet danach.</p>
+<p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
+<p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
-<section id="v0"><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
+<section id="v0"><div id="fav"></div><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
-<p id="msg" role="status"></p>
+<p id="msg" role="status"></p><p id="ld"></p>
 <button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen">+</button>
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dh">Eigener Eintrag</h2>
@@ -112,7 +116,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 </form></dialog>
 </main>
 <script>
-let D=[],O=[],N={dienst:[],weitere:[]},X=[],H={},OK={},ZP=false,M={},SH=false,E=null;
+let FV={},LD=null,D=[],O=[],N={dienst:[],weitere:[]},X=[],H={},OK={},ZP=false,M={},SH=false,E=null;
 const $=id=>document.getElementById(id);
 const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[\s\-.\/]/g,'');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -133,6 +137,8 @@ const L=g=>g==='e'?X:N[GL[g]];
 const key=(g,i)=>g==='s'?'s:'+D[i][0]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
 const orig=(g,i)=>g==='s'?D[i].slice(0,5):L(g)[i];
 const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
+const fk=ref=>{const g=ref[0],i=+ref.slice(1);return g==='o'?'o:'+O[i][0]+'|'+O[i][1]:key(g,i)};
+const star=ref=>{const k=fk(ref),on=!!FV[k];return`<button type="button" class="fv${on?' on':''}" data-f="${esc(k)}" aria-label="${on?'Favorit entfernen':'Als Favorit anpinnen'}">${on?'★':'☆'}</button>`};
 const cls=x=>` ed${x.f==='ausgeblendet'?' hid':''}" data-r="${x.ref}`;
 function st(){
   const a=[];
@@ -145,7 +151,7 @@ function dn(g){
 }
 function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>'){
   if(!a.length)return'';
-  return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${esc(e.k)}${wr(wt(x.ref[0],+x.ref.slice(1),e.h))}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
+  return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${star(x.ref)}${esc(e.k)}${wr(wt(x.ref[0],+x.ref.slice(1),e.h))}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
 }
 function flagged(){
   const z=[],add=(g,i,name,sub,nums,h)=>{const t=wt(g,i,h);if(t)z.push({ref:g+i,k:hk(g,i),name,sub,nums,t})};
@@ -163,8 +169,18 @@ function etab(a){
   a.forEach(x=>{const e=x.e;
     if(e.g!==g){h+=(g===null?'':'</tbody></table>')+`<h3 class="dh gh">${esc(e.g)}</h3><table class="dt de"><thead><tr><th>Name</th><th>DECT</th><th>Weitere</th></tr></thead><tbody>`;g=e.g;j=0}
     const d=e.mf.filter(z=>z[0]==='DECT'),o=e.mf.filter(z=>z[0]!=='DECT');
-    h+=`<tr class="${cls(x)}"><td class="k st ${e.c?esc(e.c):j++%2?'n':'l'}">${esc(e.k)}${e.f?`<small>${esc(e.f)}</small>`:''}${wr(wt('e',+x.ref.slice(1),e.h))}${flag(x.f)}</td><td>${d.length?zl(d.map(z=>['',z[1]])):'–'}</td><td>${zl(o)}</td></tr>`});
+    h+=`<tr class="${cls(x)}"><td class="k st ${e.c?esc(e.c):j++%2?'n':'l'}">${star(x.ref)}${esc(e.k)}${e.f?`<small>${esc(e.f)}</small>`:''}${wr(wt('e',+x.ref.slice(1),e.h))}${flag(x.f)}</td><td>${d.length?zl(d.map(z=>['',z[1]])):'–'}</td><td>${zl(o)}</td></tr>`});
   return h+'</tbody></table>';
+}
+function ftab(){
+  const all=[];
+  st().forEach(x=>{const r=x.r;all.push({ref:x.ref,c:r[4]||'n',k:r[0],sub:r[1],z:[['Mobil',r[2]],['Tresen',r[3]]].filter(z=>z[1]&&z[1]!=='–')})});
+  [['d','Arzt vom Dienst'],['w','Weitere Rufnummern']].forEach(([g,t])=>dn(g).forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:t+(x.e.we?' · Mo–Fr':''),z:x.e.mf,we:x.e.we})));
+  dn('e').forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:'DECT'+(x.e.f?' · '+x.e.f:''),z:x.e.mf}));
+  const by={};all.forEach(a=>{const k=fk(a.ref);if(FV[k])by[k]=a});
+  const a=Object.keys(FV).map(k=>by[k]).filter(Boolean);
+  if(!a.length)return'';
+  return'<h2 class="fvh">★ Favoriten</h2>'+a.map(x=>`<div class="hit fc ed" data-r="${x.ref}"><span class="st ${esc(x.c)}">${esc(x.k)}</span><div><small>${esc(x.sub)}</small><div class="zs">${x.z.map(([t,n])=>`<span>${t?`<small>${esc(t)}</small>`:''}<b>${esc(n)}</b></span>`).join('')}</div>${x.we?`<small>Wochenende: ${x.we.map(([t,n])=>esc((t?t+' ':'')+n)).join(' · ')}</small>`:''}</div>${star(x.ref)}</div>`).join('');
 }
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
@@ -172,6 +188,8 @@ function render(){
   $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;
   const Z=flagged();if(!Z.length)ZP=false;
   $('zp').hidden=!Z.length;$('zp').textContent=ZP?'← Zurück zur Liste':`⚠ ${Z.length} zu prüfen`;$('zp').className='chip'+(ZP?' on':'');
+  $('fav').innerHTML=ZP||words().length?'':ftab();
+  $('ld').textContent=LD?'Daten geladen am '+new Date(LD).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
   if(ZP){$('tbl').hidden=true;$('none').hidden=true;$('dn').innerHTML=ztab(Z);return}
   const w=words(),q=w.length>0;
   $('qx').hidden=!$('q').value;
@@ -183,7 +201,7 @@ function render(){
   const nh=Object.values(M).filter(m=>m.x).length;
   $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
-  $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${r[0]}${flag(x.f)}</td><td>${r[1]}${x.ref[0]==='s'?wr(wt('s',+x.ref.slice(1))):''}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
+  $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${star(x.ref)}${r[0]}${flag(x.f)}</td><td>${r[1]}${x.ref[0]==='s'?wr(wt('s',+x.ref.slice(1))):''}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }
 $('zp').onclick=()=>{ZP=!ZP;render();scrollTo(0,0)};
 $('q').oninput=()=>{render();if(scrollY>0)scrollTo(0,0)};
@@ -195,10 +213,17 @@ try{const d=JSON.parse(localStorage.getItem('st-dect'));if(vx(d))X=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-hint'));if(d&&typeof d==='object'&&!Array.isArray(d))H=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-ok'));if(d&&typeof d==='object'&&!Array.isArray(d))OK=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.filter(r=>Array.isArray(r)&&r.length>=5&&r.every(x=>typeof x==='string'))}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('st-fav'));if(d&&typeof d==='object'&&!Array.isArray(d))FV=d}catch(e){}
+try{const d=+localStorage.getItem('st-loaded');if(d>0)LD=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
 render();
 const F=[0,1,2,3,4].map(n=>$('f'+n)),G=[0,1,2,3,4].map(n=>$('g'+n));
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){$('msg').textContent='Änderungen konnten nicht gespeichert werden.';return false}}
+function idb(f){try{const r=indexedDB.open('st-backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{try{f(r.result)}catch(e){}}}catch(e){}}
+function bk(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('st-'))o[k]=localStorage.getItem(k)}}catch(e){return}idb(db=>db.transaction('kv','readwrite').objectStore('kv').put(o,'ls'))}
+function restore(){idb(db=>{const q=db.transaction('kv').objectStore('kv').get('ls');q.onsuccess=()=>{const o=q.result;if(!o)return bk();let n=0;try{for(const k in o)if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k]);n++}}catch(e){return}if(n&&!sessionStorage.getItem('st-rs')){sessionStorage.setItem('st-rs','1');location.reload()}else bk()}})}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist())}catch(e){}
+restore();
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));bk();return true}catch(e){$('msg').textContent='Änderungen konnten nicht gespeichert werden.';return false}}
 const saveOwn=()=>store('st-own',O),saveMod=()=>store('st-mod',M);
 function setMod(k,m){if(m)M[k]=m;else delete M[k];saveMod();render()}
 function edit(ref){
@@ -228,6 +253,7 @@ $('frm').onsubmit=e=>{
   if(!v[2]&&!v[3]){e.preventDefault();$('fm').textContent='Mindestens eine Nummer angeben.';return}
   if(g==='s'){const k=key(g,i),o=orig(g,i);setMod(k,v.every((x,n)=>x===o[n])&&!(M[k]&&M[k].x)?null:{...(M[k]&&M[k].x?{x:1}:{}),v});return}
   v.push('');
+  if(g==='o'){const ok=fk(E);if(FV[ok]){delete FV[ok];O[i]=v;FV[fk(E)]=1;store('st-fav',FV)}}
   if(g==='n')O.push(v);else O[i]=v;
   saveOwn();render();
 };
@@ -246,10 +272,10 @@ function toggle(){const g=E[0],k=key(g,+E.slice(1)),m={...(M[k]||{})};if(m.x)del
 $('hide').onclick=()=>{toggle();$('dlg').close()};$('hide2').onclick=()=>{toggle();$('dlg2').close()};
 const reset=d=>{if(confirm('Auf Original zurücksetzen? Eigene Änderungen an diesem Eintrag gehen verloren.')){setMod(key(E[0],+E.slice(1)),null);$(d).close()}};
 $('rst').onclick=()=>reset('dlg');$('rst2').onclick=()=>reset('dlg2');
-$('del').onclick=()=>{if(E[0]==='o'&&confirm('Eintrag löschen?')){O.splice(+E.slice(1),1);saveOwn();render();$('dlg').close()}};
+$('del').onclick=()=>{if(E[0]==='o'&&confirm('Eintrag löschen?')){delete FV[fk(E)];store('st-fav',FV);O.splice(+E.slice(1),1);saveOwn();render();$('dlg').close()}};
 const setOk=k=>{OK[k]=1;store('st-ok',OK);render()};
 $('ok').onclick=()=>{setOk(hk('s',+E.slice(1)));$('dlg').close()};$('ok2').onclick=()=>{setOk(hk(E[0],+E.slice(1)));$('dlg2').close()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(b.dataset.a==='ok')setOk(b.dataset.k);else edit(b.dataset.r);return}const t=e.target.closest('.ed');if(t)edit(t.dataset.r)});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;if(FV[k])delete FV[k];else FV[k]=1;store('st-fav',FV);render();return}const b=e.target.closest('[data-a]');if(b){if(b.dataset.a==='ok')setOk(b.dataset.k);else edit(b.dataset.r);return}const t=e.target.closest('.ed');if(t)edit(t.dataset.r)});
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
@@ -262,9 +288,9 @@ function load(t){
     if(d.hinweise!==undefined){if(!d.hinweise||typeof d.hinweise!=='object'||Array.isArray(d.hinweise)||!Object.values(d.hinweise).every(x=>typeof x==='string'))return bad;hw=d.hinweise}
     if(!st&&!dn&&!xd&&!hw)return bad;
   }else return bad;
-  if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}render();
+  if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}LD=Date.now();render();
   const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':'',xd?xd.length+' DECT-Einträge':'',hw?Object.keys(hw).length+' Prüfhinweise':''].filter(Boolean).join(' und ');
-  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}localStorage.setItem('st-loaded',String(LD));bk();return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
@@ -276,6 +302,8 @@ $('take').onclick=()=>{
   const m=load(t);$('msg').textContent=m;
   if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
 };
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let rl=false;
+  sw.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;bk();location.reload()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});}
 try{localStorage.removeItem('st-tab')}catch(e){}
 </script></body></html>

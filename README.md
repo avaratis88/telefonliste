@@ -3,9 +3,9 @@
 iPhone-Web-App, um Stationstelefone schnell zu finden.
 
 - **Liste:** alle Stationen mit Bereich, Mobil- und Tresennummer, farbig nach Bereich.
-- **Suche:** Suchfeld oben über der Liste, filtert beim Tippen nach Station, Fachbereich, Suchwort oder Nummer (mehrere Wörter möglich), inklusive Ärzte vom Dienst, weitere Rufnummern und DECT-Liste (auch Personennamen und Funktionen); × löscht die Suche.
-- **Ärzte vom Dienst:** Arztbereitschaft je Klinik (Mo–Fr und Wochenende mit Uhrzeit) plus weitere Rufnummern, in der Liste unter den Stationen und in der Suche.
-- **DECT-Liste Anästhesie:** Dienste, Ärztinnen und Ärzte, OP-Säle, Ambulanz sowie IMC/Intensiv mit DECT- und weiteren Nummern, als eigener Abschnitt ganz unten; unsichere oder widersprüchliche Einträge sind mit ⚠ markiert.
+- **Suche:** Suchfeld oben über der Liste, filtert beim Tippen nach Station, Fachbereich, Suchwort oder Nummer (mehrere Wörter möglich), inklusive ÄrztInnen vom Dienst, weitere Rufnummern und DECT-Liste (auch Personennamen und Funktionen); × löscht die Suche.
+- **ÄrztInnen vom Dienst:** Arztbereitschaft je Klinik (Mo–Fr und Wochenende mit Uhrzeit) plus weitere Rufnummern, in der Liste unter den Stationen und in der Suche.
+- **DECT-Liste Anästhesie:** Dienste, ÄrztInnen, OP-Säle, Ambulanz sowie IMC/Intensiv mit DECT- und weiteren Nummern, als eigener Abschnitt ganz unten; unsichere oder widersprüchliche Einträge sind mit ⚠ markiert.
 
 App: https://avaratis88.github.io/telefonliste/
 
@@ -37,7 +37,7 @@ App: https://avaratis88.github.io/telefonliste/
 
 Die Nummern bleiben danach lokal auf dem iPhone gespeichert und funktionieren auch offline. Die App vom Home-Bildschirm und der Browser-Tab haben getrennten Speicher: Die Nummern deshalb in der App laden, die du tatsächlich benutzt. Für eine neue Version der Liste die neue Datei einfach erneut einfügen bzw. laden.
 
-## Ärzte vom Dienst
+## ÄrztInnen vom Dienst
 
 Die Gesamtdatei vom Eigentümer enthält Stationen und Arztbereitschaft zusammen und wird wie oben geladen. Eine reine Dienstdatei lässt sich ebenso laden; die bereits gespeicherten Stationen bleiben dabei erhalten (und umgekehrt bleibt der Dienst erhalten, wenn nur die alte Stationsdatei geladen wird). „RB“ heißt Rufbereitschaft.
 
@@ -45,7 +45,7 @@ Format (nur zur Info): ein Objekt mit `stationen` (bisherige Liste), `dienst` un
 
 ## DECT-Liste Anästhesie
 
-Die Gesamtdatei kann zusätzlich die DECT-Liste enthalten und wird wie oben geladen. Eine Datei ohne DECT-Liste lässt die gespeicherte DECT-Liste unverändert. Der Abschnitt steht unter Stationen, Ärzten vom Dienst und weiteren Rufnummern und ist über das Suchfeld nach Name, Vorname, Funktion, Gruppe oder Nummer durchsuchbar. Einträge mit **⚠** sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer, fehlende DECT-Nummer) und sollten geprüft werden; der Hinweis steht direkt am Eintrag. Alle markierten Einträge (auch bei Stationen, Ärzten vom Dienst und weiteren Rufnummern) stehen gesammelt unter dem gelben Button **⚠ … zu prüfen** unter dem Suchfeld; dort lassen sie sich bearbeiten oder mit **Geprüft** abhaken. Die Hinweistexte stammen aus der Nummerndatei (optionaler Schlüssel `hinweise`, Schlüssel → Text) und stehen nicht im Repository. Antippen öffnet den Eintrag zum Bearbeiten (Name, Funktion, Nummern je Zeile als Bezeichnung und Nummer, Hinweis) oder Ausblenden.
+Die Gesamtdatei kann zusätzlich die DECT-Liste enthalten und wird wie oben geladen. Eine Datei ohne DECT-Liste lässt die gespeicherte DECT-Liste unverändert. Der Abschnitt steht unter Stationen, ÄrztInnen vom Dienst und weiteren Rufnummern und ist über das Suchfeld nach Name, Vorname, Funktion, Gruppe oder Nummer durchsuchbar. Einträge mit **⚠** sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer, fehlende DECT-Nummer) und sollten geprüft werden; der Hinweis steht direkt am Eintrag. Alle markierten Einträge (auch bei Stationen, ÄrztInnen vom Dienst und weiteren Rufnummern) stehen gesammelt unter dem gelben Button **⚠ … zu prüfen** unter dem Suchfeld; dort lassen sie sich bearbeiten oder mit **Geprüft** abhaken. Die Hinweistexte stammen aus der Nummerndatei (optionaler Schlüssel `hinweise`, Schlüssel → Text) und stehen nicht im Repository. Antippen öffnet den Eintrag zum Bearbeiten (Name, Funktion, Nummern je Zeile als Bezeichnung und Nummer, Hinweis) oder Ausblenden.
 
 Format (nur zur Info): `dect` ist eine Liste von Gruppen `{g, e}`; jede Zeile in `e` hat fünf Texte: Name, Funktion, DECT, weitere Nummern (z. B. `Tel 5xxxx; Fax 5xxxx`, durch `;` getrennt) und Hinweis (leer = sicher).
 
@@ -53,13 +53,13 @@ Format (nur zur Info): `dect` ist eine Liste von Gruppen `{g, e}`; jede Zeile in
 
 Über den blauen **+**-Button unten rechts lassen sich eigene Einträge anlegen (Station/Name, Bereich, Mobil, Tresen, optional Farbe). Sie erscheinen in Liste und Suche mit dem Vermerk **eigen**; Antippen öffnet sie zum Bearbeiten oder Löschen.
 
-Auch alle Einträge aus der Nummerndatei (Stationen, Ärzte vom Dienst, Weitere Rufnummern, DECT-Liste) lassen sich durch **Antippen** bearbeiten: Name, Bereich, Nummern, Uhrzeiten, Hinweis und Farbe. Bei Diensten steht je Zeile die Uhrzeit, ein Leerzeichen und die Nummer (z. B. `08:00–16:30 -12345`); ohne Uhrzeit nur die Nummer. Geänderte Einträge tragen den Vermerk **geändert**, **Zurücksetzen auf Original** stellt den Stand aus der Datei wieder her. Nicht benötigte Einträge lassen sich **ausblenden**; unter der Liste erscheint dann **Ausgeblendete anzeigen**, um sie wieder einzublenden.
+Auch alle Einträge aus der Nummerndatei (Stationen, ÄrztInnen vom Dienst, Weitere Rufnummern, DECT-Liste) lassen sich durch **Antippen** bearbeiten: Name, Bereich, Nummern, Uhrzeiten, Hinweis und Farbe. Bei Diensten steht je Zeile die Uhrzeit, ein Leerzeichen und die Nummer (z. B. `08:00–16:30 -12345`); ohne Uhrzeit nur die Nummer. Geänderte Einträge tragen den Vermerk **geändert**, **Zurücksetzen auf Original** stellt den Stand aus der Datei wieder her. Nicht benötigte Einträge lassen sich **ausblenden**; unter der Liste erscheint dann **Ausgeblendete anzeigen**, um sie wieder einzublenden.
 
 Eigene Einträge und Änderungen liegen getrennt von der Nummerndatei im Gerätespeicher (Änderungen nach Stationsname bzw. Klinik) und bleiben beim erneuten Laden der Datei erhalten. Eine Änderung hat dabei Vorrang vor einer neueren Nummer aus der Datei; im Zweifel den Eintrag zurücksetzen.
 
 ## Favoriten und Datenstand
 
-Mit dem **☆** neben dem Namen (Stationen, Ärzte vom Dienst, weitere Rufnummern, DECT-Liste, eigene Einträge) lässt sich ein Eintrag anpinnen. Favoriten erscheinen oben unter **★ Favoriten** in der Reihenfolge des Anpinnens, die Liste darunter bleibt unverändert. Erneutes Tippen auf den Stern löst den Favoriten. Beim Suchen ist der Favoritenbereich ausgeblendet. Favoriten liegen getrennt von Nummerndatei, eigenen Einträgen und Änderungen im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
+Mit dem **☆** neben dem Namen (Stationen, ÄrztInnen vom Dienst, weitere Rufnummern, DECT-Liste, eigene Einträge) lässt sich ein Eintrag anpinnen. Favoriten erscheinen oben unter **★ Favoriten** in der Reihenfolge des Anpinnens, die Liste darunter bleibt unverändert. Erneutes Tippen auf den Stern löst den Favoriten. Beim Suchen ist der Favoritenbereich ausgeblendet. Favoriten liegen getrennt von Nummerndatei, eigenen Einträgen und Änderungen im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
 
 Unten unter den Lade-Buttons steht **Daten geladen am …** mit Datum und Uhrzeit des letzten erfolgreichen Ladens der Nummerndatei. Bei Daten, die vor diesem Update geladen wurden, erscheint die Angabe erst nach dem nächsten Laden.
 
@@ -77,4 +77,4 @@ Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die 
 
 ## Schnellzugriff und Neuerungen
 
-Unter dem Suchfeld liegt eine schmale Leiste mit Sprung-Knöpfen zu den vorhandenen Abschnitten (★ Favoriten, Stationen, Ärzte, Weitere, DECT, Neu). Der kleine runde Pfeil über dem **+** springt ganz nach unten und, unten angekommen, wieder nach oben. Nach einem Update zeigt ein dezenter Hinweis unter dem Suchfeld die neueste Neuerung; Antippen öffnet das Update-Log, **×** blendet den Hinweis bis zum nächsten Update aus (gemerkt in `st-news`).
+Unter dem Suchfeld liegt eine schmale Leiste mit Sprung-Knöpfen zu den vorhandenen Abschnitten (★ Favoriten, Stationen, ÄrztInnen, Weitere, DECT, Neu). Der kleine runde Pfeil über dem **+** springt ganz nach unten und, unten angekommen, wieder nach oben. Nach einem Update zeigt ein dezenter Hinweis unter dem Suchfeld die neueste Neuerung; Antippen öffnet das Update-Log, **×** blendet den Hinweis bis zum nächsten Update aus (gemerkt in `st-news`).

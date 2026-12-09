@@ -3,7 +3,7 @@
 iPhone-Web-App, um Stationstelefone schnell zu finden.
 
 - **Liste:** alle Stationen mit Bereich, Mobil- und Tresennummer, farbig nach Bereich.
-- **Suche:** Suchfeld oben über der Liste, filtert beim Tippen nach Station, Fachbereich, Suchwort oder Nummer (mehrere Wörter möglich), inklusive ÄrztInnen vom Dienst, weitere Rufnummern und DECT-Liste (auch Personennamen und Funktionen); × löscht die Suche.
+- **Suche:** Suchfeld oben über der Liste, filtert beim Tippen nach Station, Fachbereich, Suchwort oder Nummer (mehrere Wörter möglich), inklusive ÄrztInnen vom Dienst, weitere Rufnummern, Aushang-Liste und DECT-Liste (auch Personennamen und Funktionen); × löscht die Suche.
 - **ÄrztInnen vom Dienst:** Arztbereitschaft je Klinik (Mo–Fr und Wochenende mit Uhrzeit) plus weitere Rufnummern, in der Liste unter den Stationen und in der Suche.
 - **DECT-Liste Anästhesie:** Dienste, ÄrztInnen, OP-Säle, Ambulanz sowie IMC/Intensiv mit DECT- und weiteren Nummern, als eigener Abschnitt ganz unten; unsichere oder widersprüchliche Einträge sind mit ⚠ markiert.
 
@@ -43,6 +43,10 @@ Die Gesamtdatei vom Eigentümer enthält Stationen und Arztbereitschaft zusammen
 
 Format (nur zur Info): ein Objekt mit `stationen` (bisherige Liste), `dienst` und `weitere`; jeder Dienst-Eintrag hat `k` (Klinik), `mf` (Mo–Fr) und optional `we` (Wochenende) als Paare aus Uhrzeit und Nummer. Fehlt `we`, gilt die Nummer rund um die Uhr. Die bisherige reine Stationsliste funktioniert weiter.
 
+## Aushang-Liste
+
+Die Gesamtdatei kann zusätzlich die Nummern vom Aushang enthalten (optionaler Schlüssel `aushang`, gleiches Format wie `dect`, dritte Spalte = Nummer). Der Abschnitt **Aushang-Liste** steht zwischen weiteren Rufnummern und DECT-Liste, ist durchsuchbar, über **Aushang** in der Sprungleiste erreichbar und lässt sich wie die DECT-Liste bearbeiten, ausblenden und als Favorit anpinnen. Unsichere oder widersprüchliche Einträge (z. B. handschriftlich ergänzt) tragen **⚠**. Gespeichert wird die Liste unter `st-aus`; eine Datei ohne `aushang` lässt sie unverändert.
+
 ## DECT-Liste Anästhesie
 
 Die Gesamtdatei kann zusätzlich die DECT-Liste enthalten und wird wie oben geladen. Eine Datei ohne DECT-Liste lässt die gespeicherte DECT-Liste unverändert. Der Abschnitt steht unter Stationen, ÄrztInnen vom Dienst und weiteren Rufnummern und ist über das Suchfeld nach Name, Vorname, Funktion, Gruppe oder Nummer durchsuchbar. Einträge mit **⚠** sind unsicher oder widersprüchlich (z. B. doppelt vergebene Nummer, fehlende DECT-Nummer) und sollten geprüft werden; der Hinweis steht direkt am Eintrag. Alle markierten Einträge (auch bei Stationen, ÄrztInnen vom Dienst und weiteren Rufnummern) stehen gesammelt unter dem gelben Button **⚠ … zu prüfen** unter dem Suchfeld; dort lassen sie sich bearbeiten oder mit **Geprüft** abhaken. Die Hinweistexte stammen aus der Nummerndatei (optionaler Schlüssel `hinweise`, Schlüssel → Text) und stehen nicht im Repository. Antippen öffnet den Eintrag zum Bearbeiten (Name, Funktion, Nummern je Zeile als Bezeichnung und Nummer, Hinweis) oder Ausblenden.
@@ -77,4 +81,4 @@ Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die 
 
 ## Schnellzugriff und Neuerungen
 
-Unter dem Suchfeld liegt eine schmale Leiste mit Sprung-Knöpfen zu den vorhandenen Abschnitten (★ Favoriten, Stationen, ÄrztInnen, Weitere, DECT, Neu). Der kleine runde Pfeil über dem **+** springt ganz nach unten und, unten angekommen, wieder nach oben. Nach einem Update zeigt ein dezenter Hinweis unter dem Suchfeld die neueste Neuerung; Antippen öffnet das Update-Log, **×** blendet den Hinweis bis zum nächsten Update aus (gemerkt in `st-news`).
+Unter dem Suchfeld liegt eine schmale Leiste mit Sprung-Knöpfen zu den vorhandenen Abschnitten (★ Favoriten, Stationen, ÄrztInnen, Weitere, Aushang, DECT, Neu). Der kleine runde Pfeil über dem **+** springt ganz nach unten und, unten angekommen, wieder nach oben. Nach einem Update zeigt ein dezenter Hinweis unter dem Suchfeld die neueste Neuerung; Antippen öffnet das Update-Log, **×** blendet den Hinweis bis zum nächsten Update aus (gemerkt in `st-news`).

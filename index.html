@@ -93,6 +93,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
 <h3>09.12.2026</h3><ul>
+<li><b>Aushang-Liste:</b> neuer Abschnitt mit Therapeutischem Dienst, Organisation, Transport, Ärztlichem Dienst IMC und Stroke Unit, Pflegerischer Leitung und Stationen vom Aushang; durchsuchbar, unsichere Einträge mit ⚠.</li>
 <li><b>Schnellzugriff:</b> Leiste unter dem Suchfeld springt direkt zu Favoriten, Stationen, ÄrztInnen vom Dienst, Weiteren, DECT und Neu (Neuerungen); der runde Pfeil unten rechts springt ganz nach unten (und wieder nach oben).</li>
 <li><b>ÄrztInnen:</b> Schnellzugriff und Überschriften gegendert.</li>
 <li><b>Hinweis auf Neuerungen</b> oben unter dem Suchfeld, bis er weggetippt wird.</li>
@@ -141,7 +142,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 </form></dialog>
 </main>
 <script>
-let FV={},LD=null,D=[],O=[],N={dienst:[],weitere:[]},X=[],H={},OK={},ZP=false,M={},SH=false,E=null;
+let FV={},LD=null,D=[],O=[],N={dienst:[],weitere:[]},X=[],Y=[],H={},OK={},ZP=false,M={},SH=false,E=null;
 const $=id=>document.getElementById(id);
 const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[\s\-.\/]/g,'');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -151,15 +152,16 @@ const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&vz(e.mf)&&(e.
 const va=a=>Array.isArray(a)&&a.every(g=>g&&typeof g.g==='string'&&Array.isArray(g.e)&&g.e.every(r=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')));
 const vx=a=>vd(a)&&a.every(e=>typeof e.g==='string');
 const pn=x=>{if(!/\d/.test(x))return[x,''];const j=x.lastIndexOf(' ');return j>0&&/\d/.test(x.slice(j+1))?[x.slice(0,j),x.slice(j+1)]:['',x]};
-const cvd=a=>a.flatMap(g=>g.e.map(([k,f,d,w,h])=>{const mf=[...(d?[['DECT',d]]:[]),...w.split(';').map(x=>x.trim()).filter(Boolean).map(pn)];const e={g:g.g,k,mf:mf.length?mf:[['','–']]};if(f)e.f=f;if(h)e.h=h;return e}));
+const cvd=(a,l='DECT')=>a.flatMap(g=>g.e.map(([k,f,d,w,h])=>{const mf=[...(d?[[l,d]]:[]),...w.split(';').map(x=>x.trim()).filter(Boolean).map(pn)];const e={g:g.g,k,mf:mf.length?mf:[['','–']]};if(f)e.f=f;if(h)e.h=h;return e}));
 const zl=z=>z.map(([t,n])=>`<span class="z">${t?`<i>${esc(t)}</i>`:''}<b>${esc(n).replace(/\//g,'/<wbr>')}</b></span>`).join('');
 const dc=(e,i)=>e.c?esc(e.c):i%2?'n':'l';
 const GL={d:'dienst',w:'weitere'};
-const hk=(g,i)=>g==='s'?'s:'+D[i][0]+'|'+D[i][1]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
+const XA=g=>g==='e'||g==='a';
+const hk=(g,i)=>g==='s'?'s:'+D[i][0]+'|'+D[i][1]:XA(g)?g+':'+L(g)[i].k+'|'+(L(g)[i].f||''):g+':'+L(g)[i].k;
 const wt=(g,i,h)=>{const k=hk(g,i);return OK[k]?'':(H[k]||h||'')};
 const wr=t=>t?`<small class="u">⚠ ${esc(t)}</small>`:'';
-const L=g=>g==='e'?X:N[GL[g]];
-const key=(g,i)=>g==='s'?'s:'+D[i][0]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
+const L=g=>g==='e'?X:g==='a'?Y:N[GL[g]];
+const key=(g,i)=>g==='s'?'s:'+D[i][0]:XA(g)?g+':'+L(g)[i].k+'|'+(L(g)[i].f||''):g+':'+L(g)[i].k;
 const orig=(g,i)=>g==='s'?D[i].slice(0,5):L(g)[i];
 const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
 const fk=ref=>{const g=ref[0],i=+ref.slice(1);return g==='o'?'o:'+O[i][0]+'|'+O[i][1]:key(g,i)};
@@ -182,26 +184,26 @@ function flagged(){
   const z=[],add=(g,i,name,sub,nums,h)=>{const t=wt(g,i,h);if(t)z.push({ref:g+i,k:hk(g,i),name,sub,nums,t})};
   D.forEach((r0,i)=>{const m=M[key('s',i)],r=m&&m.v?m.v:r0;add('s',i,r[0]+' '+r[1],'Station',[r[2],r[3]].filter(Boolean).join(' / '))});
   ['d','w'].forEach(g=>N[GL[g]].forEach((e0,i)=>{const m=M[key(g,i)],e=m&&m.v?m.v:e0;add(g,i,e.k,g==='d'?'ÄrztIn vom Dienst':'Weitere Rufnummern',e.mf.map(z=>z[1]).join(' / '),e.h)}));
-  X.forEach((e0,i)=>{const m=M[key('e',i)],e=m&&m.v?m.v:e0;add('e',i,e.k,'DECT · '+e0.g+(e.f?' · '+e.f:''),e.mf.map(z=>(z[0]?z[0]+' ':'')+z[1]).join(' / '),e.h)});
+  [['e',X,'DECT'],['a',Y,'Aushang']].forEach(([g,a,t])=>a.forEach((e0,i)=>{const m=M[key(g,i)],e=m&&m.v?m.v:e0;add(g,i,e.k,t+' · '+e0.g+(e.f?' · '+e.f:''),e.mf.map(z=>(z[0]?z[0]+' ':'')+z[1]).join(' / '),e.h)}));
   return z;
 }
 function ztab(z){
   return`<h2 class="dh">Zu prüfen<small>${z.length} Einträge · Hinweis lesen, ggf. korrigieren, dann „Geprüft“</small></h2>`+z.map(x=>`<div class="hit zc"><div><b>${esc(x.name)}</b><small>${esc(x.sub)}${x.nums?' · '+esc(x.nums):''}</small><small class="u" style="color:var(--fg)">⚠ ${esc(x.t)}</small><div class="row"><button class="btn sec" data-a="e" data-r="${x.ref}">Bearbeiten</button><button class="btn" data-a="ok" data-k="${esc(x.k)}">Geprüft</button></div></div></div>`).join('');
 }
-function etab(a){
+function etab(a,g0='e',id='j-e',t='DECT-Liste Anästhesie',l='DECT'){
   if(!a.length)return'';
-  let h='<h2 class="dh" id="j-e">DECT-Liste Anästhesie<small>⚠ = unsicher oder widersprüchlich, bitte prüfen</small></h2>',g=null,j=0;
+  let h=`<h2 class="dh" id="${id}">${t}<small>⚠ = unsicher oder widersprüchlich, bitte prüfen</small></h2>`,g=null,j=0;
   a.forEach(x=>{const e=x.e;
-    if(e.g!==g){h+=(g===null?'':'</tbody></table>')+`<h3 class="dh gh">${esc(e.g)}</h3><table class="dt de"><thead><tr><th>Name</th><th>DECT</th><th>Weitere</th></tr></thead><tbody>`;g=e.g;j=0}
-    const d=e.mf.filter(z=>z[0]==='DECT'),o=e.mf.filter(z=>z[0]!=='DECT');
-    h+=`<tr class="${cls(x)}"><td class="k st ${e.c?esc(e.c):j++%2?'n':'l'}">${star(x.ref)}${esc(e.k)}${e.f?`<small>${esc(e.f)}</small>`:''}${wr(wt('e',+x.ref.slice(1),e.h))}${flag(x.f)}</td><td>${d.length?zl(d.map(z=>['',z[1]])):'–'}</td><td>${zl(o)}</td></tr>`});
+    if(e.g!==g){h+=(g===null?'':'</tbody></table>')+`<h3 class="dh gh">${esc(e.g)}</h3><table class="dt de"><thead><tr><th>Name</th><th>${l}</th><th>Weitere</th></tr></thead><tbody>`;g=e.g;j=0}
+    const d=e.mf.filter(z=>z[0]===l),o=e.mf.filter(z=>z[0]!==l);
+    h+=`<tr class="${cls(x)}"><td class="k st ${e.c?esc(e.c):j++%2?'n':'l'}">${star(x.ref)}${esc(e.k)}${e.f?`<small>${esc(e.f)}</small>`:''}${wr(wt(g0,+x.ref.slice(1),e.h))}${flag(x.f)}</td><td>${d.length?zl(d.map(z=>['',z[1]])):'–'}</td><td>${zl(o)}</td></tr>`});
   return h+'</tbody></table>';
 }
 function ftab(){
   const all=[];
   st().forEach(x=>{const r=x.r;all.push({ref:x.ref,c:r[4]||'n',k:r[0],sub:r[1],z:[['Mobil',r[2]],['Tresen',r[3]]].filter(z=>z[1]&&z[1]!=='–')})});
   [['d','ÄrztIn vom Dienst'],['w','Weitere Rufnummern']].forEach(([g,t])=>dn(g).forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:t+(x.e.we?' · Mo–Fr':''),z:x.e.mf,we:x.e.we})));
-  dn('e').forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:'DECT'+(x.e.f?' · '+x.e.f:''),z:x.e.mf}));
+  [['e','DECT'],['a','Aushang']].forEach(([g,t])=>dn(g).forEach(x=>all.push({ref:x.ref,c:x.e.c||'l',k:x.e.k,sub:t+(x.e.f?' · '+x.e.f:''),z:x.e.mf})));
   const by={};all.forEach(a=>{const k=fk(a.ref);if(FV[k])by[k]=a});
   const a=Object.keys(FV).map(k=>by[k]).filter(Boolean);
   if(!a.length)return'';
@@ -210,7 +212,7 @@ function ftab(){
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
 function render(){
-  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;
+  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length+Y.length>0;
   const Z=flagged();if(!Z.length)ZP=false;
   $('zp').hidden=!Z.length;$('zp').textContent=ZP?'← Zurück zur Liste':`⚠ ${Z.length} zu prüfen`;$('zp').className='chip'+(ZP?' on':'');
   $('fav').innerHTML=ZP||words().length?'':ftab();
@@ -221,13 +223,14 @@ function render(){
   const ok=x=>!q||x.f!=='ausgeblendet';
   const S=st().filter(x=>ok(x)&&(!q||hit([...x.r.slice(0,4),...(x.r[5]||'').split(' ')],w)));
   const fd=g=>dn(g).filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.h||'',...(x.e.s||'').split(' '),...x.e.mf.flat(),...(x.e.we||[]).flat()],w)));
-  const A=fd('d'),B=fd('w'),C=dn('e').filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.f||'',x.e.g,x.e.h||'',...x.e.mf.flat()],w)));
-  $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length+C.length>0;
+  const fe=g=>dn(g).filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.f||'',x.e.g,x.e.h||'',...x.e.mf.flat()],w)));
+  const A=fd('d'),B=fd('w'),C=fe('e'),C2=fe('a');
+  $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length+C.length+C2.length>0;
   const nh=Object.values(M).filter(m=>m.x).length;
-  $('dn').innerHTML=dtab(A,'ÄrztInnen vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft',undefined,'j-d')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>','j-w')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  $('dn').innerHTML=dtab(A,'ÄrztInnen vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft',undefined,'j-d')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>','j-w')+etab(C2,'a','j-a','Aushang-Liste','Nr')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
   requestAnimationFrame(endBtn);
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
-  const J=[['j-f','★'],['tbl','Stationen'],['j-d','ÄrztInnen'],['j-w','Weitere'],['j-e','DECT']].filter(([i])=>i==='tbl'?S.length:$(i));J.push(['news','Neu']);
+  const J=[['j-f','★'],['tbl','Stationen'],['j-d','ÄrztInnen'],['j-w','Weitere'],['j-a','Aushang'],['j-e','DECT']].filter(([i])=>i==='tbl'?S.length:$(i));J.push(['news','Neu']);
   $('jb').hidden=false;$('jb').innerHTML=J.map(([i,t])=>`<button type="button" data-j="${i}">${t}</button>`).join('');
   $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${star(x.ref)}${r[0]}${flag(x.f)}</td><td>${r[1]}${x.ref[0]==='s'?wr(wt('s',+x.ref.slice(1))):''}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }
@@ -235,8 +238,8 @@ function jump(id){const el=$(id);if(!el)return;scrollTo({top:el.getBoundingClien
 function news(){$('news').open=true;jump('news')}
 $('jb').onclick=e=>{const b=e.target.closest('[data-j]');if(b)b.dataset.j==='news'?news():jump(b.dataset.j)};
 const NV=document.querySelector('#news h3').textContent,NL=document.querySelector('#news li b').textContent.replace(/[:：]\s*$/,'');
-const seen=()=>{try{localStorage.setItem('st-news',NV);bk()}catch(e){}$('nb').hidden=true};
-try{if(localStorage.getItem('st-news')!==NV){$('nbt').innerHTML=`<b>Neu:</b> ${esc(NL)} · alle Neuerungen ›`;$('nb').hidden=false}}catch(e){}
+const NK=NV+'|'+NL,seen=()=>{try{localStorage.setItem('st-news',NK);bk()}catch(e){}$('nb').hidden=true};
+try{if(localStorage.getItem('st-news')!==NK){$('nbt').innerHTML=`<b>Neu:</b> ${esc(NL)} · alle Neuerungen ›`;$('nb').hidden=false}}catch(e){}
 $('nbt').onclick=()=>{seen();news()};$('nbx').onclick=seen;
 const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-150;
 function endBtn(){const sc=document.documentElement.scrollHeight>innerHeight*1.5,up=atEnd();$('end').hidden=!sc;$('end').textContent=up?'↑':'↓';$('end').setAttribute('aria-label',up?'Ganz nach oben':'Ganz nach unten')}
@@ -249,6 +252,7 @@ $('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
 try{const d=JSON.parse(localStorage.getItem('st-data'));if(valid(d))D=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-dienst'));if(d&&vd(d.dienst)&&vd(d.weitere))N=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-dect'));if(vx(d))X=d}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('st-aus'));if(vx(d))Y=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-hint'));if(d&&typeof d==='object'&&!Array.isArray(d))H=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-ok'));if(d&&typeof d==='object'&&!Array.isArray(d))OK=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.filter(r=>Array.isArray(r)&&r.length>=5&&r.every(x=>typeof x==='string'))}catch(e){}
@@ -267,7 +271,7 @@ const saveOwn=()=>store('st-own',O),saveMod=()=>store('st-mod',M);
 function setMod(k,m){if(m)M[k]=m;else delete M[k];saveMod();render()}
 function edit(ref){
   E=ref;const g=ref[0],i=+ref.slice(1);
-  if(g==='d'||g==='w'||g==='e')return editD(g,i);
+  if(g==='d'||g==='w'||XA(g))return editD(g,i);
   const m=g==='s'?M[key(g,i)]:null;
   const r=g==='n'?['','','','','n']:g==='o'?O[i]:m&&m.v?m.v:D[i];
   F.forEach((f,n)=>f.value=r[n]||(n===4?'n':''));
@@ -279,8 +283,8 @@ const zt=z=>(z||[]).map(([t,n])=>(t?t+' ':'')+n).join('\n');
 const pz=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const j=l.lastIndexOf(' ');return j<0?['',l]:[l.slice(0,j).trim(),l.slice(j+1)]});
 function editD(g,i){
   const m=M[key(g,i)],e=m&&m.v?m.v:orig(g,i);
-  G[0].value=e.k;G[1].value=e.h||'';$('g5').value=e.f||'';$('g5l').style.display=g==='e'?'':'none';G[2].value=zt(e.mf);G[3].value=zt(e.we);G[4].value=e.c||'';
-  $('g0l').firstChild.textContent=g==='d'?'Klinik':g==='e'?'Name':'Bereich';$('g2l').firstChild.textContent=g==='d'?'Mo–Fr':g==='e'?'Nummern (je Zeile z. B. DECT 13xxx oder Tel 5xxxx)':'Nummer(n)';$('g3l').style.display=g==='d'?'':'none';
+  G[0].value=e.k;G[1].value=e.h||'';$('g5').value=e.f||'';$('g5l').style.display=XA(g)?'':'none';G[2].value=zt(e.mf);G[3].value=zt(e.we);G[4].value=e.c||'';
+  $('g0l').firstChild.textContent=g==='d'?'Klinik':XA(g)?'Name':'Bereich';$('g2l').firstChild.textContent=g==='d'?'Mo–Fr':g==='e'?'Nummern (je Zeile z. B. DECT 13xxx oder Tel 5xxxx)':g==='a'?'Nummern (je Zeile z. B. Nr 13xxx)':'Nummer(n)';$('g3l').style.display=g==='d'?'':'none';
   $('ok2').hidden=!wt(g,i,orig(g,i).h);$('rst2').hidden=!m;$('hide2').textContent=m&&m.x?'Einblenden':'Ausblenden';$('gm').textContent='';
   $('dlg2').showModal();
 }
@@ -318,18 +322,19 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
-  let st=null,dn=null,xd=null,hw=null;
+  let st=null,dn=null,xd=null,ad=null,hw=null;
   if(Array.isArray(d)){if(!valid(d))return bad;st=d}
   else if(d&&typeof d==='object'){
     if(d.stationen!==undefined){if(!valid(d.stationen))return bad;st=d.stationen}
     if(d.dienst!==undefined||d.weitere!==undefined){const a=d.dienst||[],b=d.weitere||[];if(!vd(a)||!vd(b))return bad;dn={dienst:a,weitere:b}}
     if(d.dect!==undefined){if(!va(d.dect))return bad;xd=cvd(d.dect)}
+    if(d.aushang!==undefined){if(!va(d.aushang))return bad;ad=cvd(d.aushang,'Nr')}
     if(d.hinweise!==undefined){if(!d.hinweise||typeof d.hinweise!=='object'||Array.isArray(d.hinweise)||!Object.values(d.hinweise).every(x=>typeof x==='string'))return bad;hw=d.hinweise}
-    if(!st&&!dn&&!xd&&!hw)return bad;
+    if(!st&&!dn&&!xd&&!ad&&!hw)return bad;
   }else return bad;
-  if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}LD=Date.now();render();
-  const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':'',xd?xd.length+' DECT-Einträge':'',hw?Object.keys(hw).length+' Prüfhinweise':''].filter(Boolean).join(' und ');
-  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}localStorage.setItem('st-loaded',String(LD));bk();return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
+  if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(ad)Y=ad;if(hw){H=hw;OK={}}LD=Date.now();render();
+  const m=[st?st.length+' Stationen':'',dn?dn.dienst.length+dn.weitere.length+' Dienstnummern':'',xd?xd.length+' DECT-Einträge':'',ad?ad.length+' Aushang-Einträge':'',hw?Object.keys(hw).length+' Prüfhinweise':''].filter(Boolean).join(' und ');
+  try{if(st)localStorage.setItem('st-data',JSON.stringify(st));if(dn)localStorage.setItem('st-dienst',JSON.stringify(dn));if(xd)localStorage.setItem('st-dect',JSON.stringify(xd));if(ad)localStorage.setItem('st-aus',JSON.stringify(ad));if(hw){localStorage.setItem('st-hint',JSON.stringify(hw));localStorage.removeItem('st-ok')}localStorage.setItem('st-loaded',String(LD));bk();return m+' gespeichert.'}catch(x){return'Geladen, aber nicht gespeichert.'}
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;

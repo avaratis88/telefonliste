@@ -58,6 +58,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .fvh{margin:6px 0 2px;font-size:14px;text-align:center;color:var(--mut)}.hit.fc{align-items:stretch}.hit.fc .st{width:auto;min-width:62px;max-width:34%;padding:6px;white-space:normal;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-align:center}.hit.fc .fv{align-self:center;margin-right:4px}.hit.fc .zs b{font-size:19px;font-weight:600;user-select:all}
 #ld{text-align:center;font-size:12px;margin:10px 0 0}
 .load{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
+.news{margin:22px 0 0;font-size:13px;color:var(--mut)}.news summary{text-align:center;padding:6px;cursor:pointer;list-style:none}.news summary::-webkit-details-marker{display:none}.news summary::after{content:" ▸"}.news[open] summary::after{content:" ▾"}.news h3{margin:10px 0 2px;font-size:12px;font-weight:600}.news ul{margin:0;padding-left:18px}.news li{margin:2px 0}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button></div>
 <div id="help" class="help" hidden>
@@ -85,6 +86,21 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
 <p id="msg" role="status"></p><p id="ld"></p>
+<details class="news" id="news"><summary>Neuerungen</summary>
+<h3>09.12.2026</h3><ul>
+<li><b>Favoriten:</b> mit ☆ anpinnen, erscheinen oben unter ★ Favoriten.</li>
+<li><b>„Daten geladen am“</b> zeigt unter den Lade-Buttons, wann die Nummern zuletzt geladen wurden.</li>
+<li><b>Schutz vor Datenverlust:</b> Daten werden dauerhaft gespeichert und intern gesichert, fehlende Einträge stellen sich selbst wieder her.</li>
+<li><b>Auto-Update:</b> neue Versionen werden automatisch erkannt und geladen.</li>
+</ul>
+<h3>08.12.2026</h3><ul>
+<li><b>DECT-Liste Anästhesie</b> als eigener Abschnitt; unsichere Einträge mit ⚠ und Prüfliste über den gelben Button.</li>
+<li><b>Nummern als Text einfügen</b> ist jetzt der Hauptweg zum Laden.</li>
+<li><b>Suchfeld</b> oben filtert die ganze Liste beim Tippen.</li>
+<li><b>Alle Einträge bearbeitbar:</b> ändern, ausblenden, zurücksetzen.</li>
+<li><b>Ärzte vom Dienst</b> und weitere Rufnummern unter den Stationen.</li>
+<li><b>Eigene Nummern</b> über das blaue +.</li>
+</ul></details>
 <button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen">+</button>
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dh">Eigener Eintrag</h2>

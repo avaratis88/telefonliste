@@ -57,6 +57,20 @@ Auch alle Einträge aus der Nummerndatei (Stationen, Ärzte vom Dienst, Weitere 
 
 Eigene Einträge und Änderungen liegen getrennt von der Nummerndatei im Gerätespeicher (Änderungen nach Stationsname bzw. Klinik) und bleiben beim erneuten Laden der Datei erhalten. Eine Änderung hat dabei Vorrang vor einer neueren Nummer aus der Datei; im Zweifel den Eintrag zurücksetzen.
 
+## Favoriten und Datenstand
+
+Mit dem **☆** neben dem Namen (Stationen, Ärzte vom Dienst, weitere Rufnummern, DECT-Liste, eigene Einträge) lässt sich ein Eintrag anpinnen. Favoriten erscheinen oben unter **★ Favoriten** in der Reihenfolge des Anpinnens, die Liste darunter bleibt unverändert. Erneutes Tippen auf den Stern löst den Favoriten. Beim Suchen ist der Favoritenbereich ausgeblendet. Favoriten liegen getrennt von Nummerndatei, eigenen Einträgen und Änderungen im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.
+
+Unten unter den Lade-Buttons steht **Daten geladen am …** mit Datum und Uhrzeit des letzten erfolgreichen Ladens der Nummerndatei. Bei Daten, die vor diesem Update geladen wurden, erscheint die Angabe erst nach dem nächsten Laden.
+
+## Schutz vor Datenverlust
+
+Die App fordert beim Start dauerhaften Speicher an (`navigator.storage.persist()`), damit der Browser die Daten nicht von sich aus aufräumt. Zusätzlich spiegelt sie alle App-Daten (Nummern, eigene Einträge, Änderungen, Favoriten, Prüfstatus) nach jeder Änderung in eine IndexedDB-Kopie. Fehlt beim Start etwas im normalen Speicher, wird es aus dieser Kopie wiederhergestellt. Löscht man im Browser ausdrücklich alle Website-Daten oder entfernt die App vom Home-Bildschirm, sind beide Kopien weg; dann die Nummerndatei neu laden.
+
+## Updates
+
+Beim Start und beim Zurückkehren in die App prüft sie, ob eine neue Version online ist. Wenn ja, lädt sie sich automatisch einmal neu; Nummern, eigene Einträge, Änderungen und Favoriten bleiben erhalten.
+
 ## Datenschutz
 
 Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die Web-Seite enthält nur die leere App; die Nummerndatei wird separat vom Eigentümer weitergegeben. Bitte die Datei nicht öffentlich teilen.

@@ -74,3 +74,7 @@ Beim Start und beim Zurückkehren in die App prüft sie, ob eine neue Version on
 ## Datenschutz
 
 Die Telefonnummern stehen **nicht** in diesem Repository und nicht im Netz. Die Web-Seite enthält nur die leere App; die Nummerndatei wird separat vom Eigentümer weitergegeben. Bitte die Datei nicht öffentlich teilen.
+
+## Schnellzugriff und Neuerungen
+
+Unter dem Suchfeld liegt eine schmale Leiste mit Sprung-Knöpfen zu den vorhandenen Abschnitten (★ Favoriten, Stationen, Ärzte, Weitere, DECT, Neu). Der kleine runde Pfeil über dem **+** springt ganz nach unten und, unten angekommen, wieder nach oben. Nach einem Update zeigt ein dezenter Hinweis unter dem Suchfeld die neueste Neuerung; Antippen öffnet das Update-Log, **×** blendet den Hinweis bis zum nächsten Update aus (gemerkt in `st-news`).

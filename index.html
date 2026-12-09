@@ -58,9 +58,13 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .fvh{margin:6px 0 2px;font-size:14px;text-align:center;color:var(--mut)}.hit.fc{align-items:stretch}.hit.fc .st{width:auto;min-width:62px;max-width:34%;padding:6px;white-space:normal;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-align:center}.hit.fc .fv{align-self:center;margin-right:4px}.hit.fc .zs b{font-size:19px;font-weight:600;user-select:all}
 #ld{text-align:center;font-size:12px;margin:10px 0 0}
 .load{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
+.jb{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.jb::-webkit-scrollbar{display:none}.jb[hidden]{display:none}.jb button{flex:0 0 auto;padding:6px 11px;border:0;border-radius:14px;background:var(--card);color:var(--fg);font:600 13px system-ui;cursor:pointer}
+.nb[hidden]{display:none}.nb{display:flex;align-items:center;gap:6px;margin:4px 0 2px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--card);font-size:13px}.nb span{flex:1;cursor:pointer}.nb b{color:#0a84ff}.nb button{border:0;background:none;color:var(--mut);font:400 20px/1 system-ui;padding:2px 6px;cursor:pointer}
+.fab2{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--fg);font:600 22px/1 system-ui;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.9;z-index:3;cursor:pointer}.fab2[hidden]{display:none}
 .news{margin:22px 0 0;font-size:13px;color:var(--mut)}.news summary{text-align:center;padding:6px;cursor:pointer;list-style:none}.news summary::-webkit-details-marker{display:none}.news summary::after{content:" ▸"}.news[open] summary::after{content:" ▾"}.news h3{margin:10px 0 2px;font-size:12px;font-weight:600}.news ul{margin:0;padding-left:18px}.news li{margin:2px 0}
 </style></head><body><main>
-<div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button></div>
+<div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button><nav class="jb" id="jb" aria-label="Schnellzugriff" hidden></nav></div>
+<div class="nb" id="nb" hidden><span id="nbt" role="button" tabindex="0"></span><button type="button" id="nbx" aria-label="Hinweis schließen">×</button></div>
 <div id="help" class="help" hidden>
 <h2>Kurzanleitung</h2>
 <p>Nummern schnell finden: Die Liste zeigt alle Stationen. Das <b>Suchfeld</b> oben filtert sie beim Tippen nach Station, Fachbereich oder Nummer, auch Ärzte vom Dienst und weitere Rufnummern; das <b>×</b> löscht die Suche.</p>
@@ -80,6 +84,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, Ärzte vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
 <p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
+<p><b>Schnellzugriff:</b> Die Leiste unter dem Suchfeld springt direkt zu den Abschnitten; der runde Pfeil <b>↓</b> über dem + springt ganz nach unten, unten angekommen mit <b>↑</b> wieder nach oben.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
 </div>
 <section id="v0"><div id="fav"></div><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
@@ -88,6 +93,8 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
 <h3>09.12.2026</h3><ul>
+<li><b>Schnellzugriff:</b> Leiste unter dem Suchfeld springt direkt zu Favoriten, Stationen, Ärzten vom Dienst, Weiteren, DECT und Neu (Neuerungen); der runde Pfeil unten rechts springt ganz nach unten (und wieder nach oben).</li>
+<li><b>Hinweis auf Neuerungen</b> oben unter dem Suchfeld, bis er weggetippt wird.</li>
 <li><b>Favoriten:</b> mit ☆ anpinnen, erscheinen oben unter ★ Favoriten.</li>
 <li><b>„Daten geladen am“</b> zeigt unter den Lade-Buttons, wann die Nummern zuletzt geladen wurden.</li>
 <li><b>Schutz vor Datenverlust:</b> Daten werden dauerhaft gespeichert und intern gesichert, fehlende Einträge stellen sich selbst wieder her.</li>
@@ -101,6 +108,7 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <li><b>Ärzte vom Dienst</b> und weitere Rufnummern unter den Stationen.</li>
 <li><b>Eigene Nummern</b> über das blaue +.</li>
 </ul></details>
+<button class="fab2" id="end" type="button" aria-label="Ganz nach unten" hidden>↓</button>
 <button class="fab" id="add" aria-label="Eigenen Eintrag hinzufügen">+</button>
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dh">Eigener Eintrag</h2>
@@ -165,9 +173,9 @@ function st(){
 function dn(g){
   return L(g).map((e,i)=>{const m=M[key(g,i)];if(m&&m.x&&!SH)return null;return{e:m&&m.v?{...m.v,s:e.s,g:e.g}:e,ref:g+i,f:m?(m.x?'ausgeblendet':'geändert'):''}}).filter(Boolean);
 }
-function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>'){
+function dtab(a,h,sub,th='<th>Klinik</th><th>Mo–Fr</th><th>Wochenende</th>',id=''){
   if(!a.length)return'';
-  return`<h2 class="dh">${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${star(x.ref)}${esc(e.k)}${wr(wt(x.ref[0],+x.ref.slice(1),e.h))}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
+  return`<h2 class="dh"${id?` id="${id}"`:''}>${h}${sub?`<small>${sub}</small>`:''}</h2><table class="dt"><thead><tr>${th}</tr></thead><tbody>`+a.map((x,i)=>{const e=x.e;return`<tr class="${cls(x)}"><td class="k st ${dc(e,i)}">${star(x.ref)}${esc(e.k)}${wr(wt(x.ref[0],+x.ref.slice(1),e.h))}${flag(x.f)}</td>${e.we?`<td>${zl(e.mf)}</td><td>${zl(e.we)}</td>`:`<td colspan="2">${zl(e.mf)}</td>`}</tr>`}).join('')+'</tbody></table>';
 }
 function flagged(){
   const z=[],add=(g,i,name,sub,nums,h)=>{const t=wt(g,i,h);if(t)z.push({ref:g+i,k:hk(g,i),name,sub,nums,t})};
@@ -181,7 +189,7 @@ function ztab(z){
 }
 function etab(a){
   if(!a.length)return'';
-  let h='<h2 class="dh">DECT-Liste Anästhesie<small>⚠ = unsicher oder widersprüchlich, bitte prüfen</small></h2>',g=null,j=0;
+  let h='<h2 class="dh" id="j-e">DECT-Liste Anästhesie<small>⚠ = unsicher oder widersprüchlich, bitte prüfen</small></h2>',g=null,j=0;
   a.forEach(x=>{const e=x.e;
     if(e.g!==g){h+=(g===null?'':'</tbody></table>')+`<h3 class="dh gh">${esc(e.g)}</h3><table class="dt de"><thead><tr><th>Name</th><th>DECT</th><th>Weitere</th></tr></thead><tbody>`;g=e.g;j=0}
     const d=e.mf.filter(z=>z[0]==='DECT'),o=e.mf.filter(z=>z[0]!=='DECT');
@@ -196,7 +204,7 @@ function ftab(){
   const by={};all.forEach(a=>{const k=fk(a.ref);if(FV[k])by[k]=a});
   const a=Object.keys(FV).map(k=>by[k]).filter(Boolean);
   if(!a.length)return'';
-  return'<h2 class="fvh">★ Favoriten</h2>'+a.map(x=>`<div class="hit fc ed" data-r="${x.ref}"><span class="st ${esc(x.c)}">${esc(x.k)}</span><div><small>${esc(x.sub)}</small><div class="zs">${x.z.map(([t,n])=>`<span>${t?`<small>${esc(t)}</small>`:''}<b>${esc(n)}</b></span>`).join('')}</div>${x.we?`<small>Wochenende: ${x.we.map(([t,n])=>esc((t?t+' ':'')+n)).join(' · ')}</small>`:''}</div>${star(x.ref)}</div>`).join('');
+  return'<h2 class="fvh" id="j-f">★ Favoriten</h2>'+a.map(x=>`<div class="hit fc ed" data-r="${x.ref}"><span class="st ${esc(x.c)}">${esc(x.k)}</span><div><small>${esc(x.sub)}</small><div class="zs">${x.z.map(([t,n])=>`<span>${t?`<small>${esc(t)}</small>`:''}<b>${esc(n)}</b></span>`).join('')}</div>${x.we?`<small>Wochenende: ${x.we.map(([t,n])=>esc((t?t+' ':'')+n)).join(' · ')}</small>`:''}</div>${star(x.ref)}</div>`).join('');
 }
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
@@ -206,7 +214,7 @@ function render(){
   $('zp').hidden=!Z.length;$('zp').textContent=ZP?'← Zurück zur Liste':`⚠ ${Z.length} zu prüfen`;$('zp').className='chip'+(ZP?' on':'');
   $('fav').innerHTML=ZP||words().length?'':ftab();
   $('ld').textContent=LD?'Daten geladen am '+new Date(LD).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
-  if(ZP){$('tbl').hidden=true;$('none').hidden=true;$('dn').innerHTML=ztab(Z);return}
+  if(ZP){$('jb').hidden=true;$('tbl').hidden=true;$('none').hidden=true;$('dn').innerHTML=ztab(Z);return}
   const w=words(),q=w.length>0;
   $('qx').hidden=!$('q').value;
   const ok=x=>!q||x.f!=='ausgeblendet';
@@ -215,10 +223,24 @@ function render(){
   const A=fd('d'),B=fd('w'),C=dn('e').filter(x=>ok(x)&&(!q||hit([x.e.k,x.e.f||'',x.e.g,x.e.h||'',...x.e.mf.flat()],w)));
   $('tbl').hidden=!S.length;$('none').hidden=!q||S.length+A.length+B.length+C.length>0;
   const nh=Object.values(M).filter(m=>m.x).length;
-  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  $('dn').innerHTML=dtab(A,'Ärzte vom Dienst','Arztbereitschaft intern · RB = Rufbereitschaft',undefined,'j-d')+dtab(B,'Weitere Rufnummern','','<th>Bereich</th><th colspan="2">Nummer</th>','j-w')+etab(C)+(!q&&(nh||SH)?`<button class="tog" id="tog">${SH?'Ausgeblendete verbergen':`Ausgeblendete anzeigen (${nh})`}</button>`:'');
+  requestAnimationFrame(endBtn);
   if($('tog'))$('tog').onclick=()=>{SH=!SH;render()};
+  const J=[['j-f','★'],['tbl','Stationen'],['j-d','Ärzte'],['j-w','Weitere'],['j-e','DECT']].filter(([i])=>i==='tbl'?S.length:$(i));J.push(['news','Neu']);
+  $('jb').hidden=false;$('jb').innerHTML=J.map(([i,t])=>`<button type="button" data-j="${i}">${t}</button>`).join('');
   $('list').innerHTML=S.map(x=>{const r=x.r.map(esc);return`<tr class="${cls(x)}"><td class="st ${r[4]}">${star(x.ref)}${r[0]}${flag(x.f)}</td><td>${r[1]}${x.ref[0]==='s'?wr(wt('s',+x.ref.slice(1))):''}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
 }
+function jump(id){const el=$(id);if(!el)return;scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.sb').offsetHeight-6,behavior:'smooth'})}
+function news(){$('news').open=true;jump('news')}
+$('jb').onclick=e=>{const b=e.target.closest('[data-j]');if(b)b.dataset.j==='news'?news():jump(b.dataset.j)};
+const NV=document.querySelector('#news h3').textContent,NL=document.querySelector('#news li b').textContent.replace(/[:：]\s*$/,'');
+const seen=()=>{try{localStorage.setItem('st-news',NV);bk()}catch(e){}$('nb').hidden=true};
+try{if(localStorage.getItem('st-news')!==NV){$('nbt').innerHTML=`<b>Neu:</b> ${esc(NL)} · alle Neuerungen ›`;$('nb').hidden=false}}catch(e){}
+$('nbt').onclick=()=>{seen();news()};$('nbx').onclick=seen;
+const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-150;
+function endBtn(){const sc=document.documentElement.scrollHeight>innerHeight*1.5,up=atEnd();$('end').hidden=!sc;$('end').textContent=up?'↑':'↓';$('end').setAttribute('aria-label',up?'Ganz nach oben':'Ganz nach unten')}
+addEventListener('scroll',endBtn,{passive:true});addEventListener('resize',endBtn);
+$('end').onclick=()=>{scrollTo(0,atEnd()?0:document.documentElement.scrollHeight);endBtn()};
 $('zp').onclick=()=>{ZP=!ZP;render();scrollTo(0,0)};
 $('q').oninput=()=>{render();if(scrollY>0)scrollTo(0,0)};
 $('q').onkeydown=e=>{if(e.key==='Escape'){$('q').value='';render()}else if(e.key==='Enter')$('q').blur()};

@@ -302,6 +302,8 @@ $('take').onclick=()=>{
   const m=load(t);$('msg').textContent=m;
   if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
 };
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let rl=false;
+  sw.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;bk();location.reload()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});}
 try{localStorage.removeItem('st-tab')}catch(e){}
 </script></body></html>

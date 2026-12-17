@@ -10,10 +10,10 @@
 <link rel="manifest" href="manifest.json">
 <title>Stationstelefone</title>
 <style>
-:root{--bg:#fff;--fg:#111;--mut:#666;--line:#ddd;--card:#f4f4f5}
-@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f2;--mut:#a0a0a8;--line:#333;--card:#1e1e22}}
-:root[data-theme=dark]{--bg:#121214;--fg:#f2f2f2;--mut:#a0a0a8;--line:#333;--card:#1e1e22}
-:root[data-theme=light]{--bg:#fff;--fg:#111;--mut:#666;--line:#ddd;--card:#f4f4f5}
+:root{--bg:#fff;--fg:#14181b;--mut:#5c666e;--line:#e2e6ea;--card:#eef1f4;--acc:#0a6cf0;--warn:#fff3d1;--num:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1316;--fg:#eef1f3;--mut:#9aa4ac;--line:#262d33;--card:#1b2127;--acc:#3d8bff;--warn:#3a2f12}}
+:root[data-theme=dark]{--bg:#0f1316;--fg:#eef1f3;--mut:#9aa4ac;--line:#262d33;--card:#1b2127;--acc:#3d8bff;--warn:#3a2f12}
+:root[data-theme=light]{--bg:#fff;--fg:#14181b;--mut:#5c666e;--line:#e2e6ea;--card:#eef1f4;--acc:#0a6cf0;--warn:#fff3d1}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) calc(8px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
 .sb{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}.qw{position:relative}
@@ -62,6 +62,36 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 .nb[hidden]{display:none}.nb{display:flex;align-items:center;gap:6px;margin:4px 0 2px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--card);font-size:13px}.nb span{flex:1;cursor:pointer}.nb b{color:#0a84ff}.nb button{border:0;background:none;color:var(--mut);font:400 20px/1 system-ui;padding:2px 6px;cursor:pointer}
 .fab2{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--fg);font:600 22px/1 system-ui;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.9;z-index:3;cursor:pointer}.fab2[hidden]{display:none}
 .news{margin:22px 0 0;font-size:13px;color:var(--mut)}.news summary{text-align:center;padding:6px;cursor:pointer;list-style:none}.news summary::-webkit-details-marker{display:none}.news summary::after{content:" ▸"}.news[open] summary::after{content:" ▾"}.news h3{margin:10px 0 2px;font-size:12px;font-weight:600}.news ul{margin:0;padding-left:18px}.news li{margin:2px 0}
+/* Design 17.12.: Nummern als Hauptsache (gerundete Ziffern), kompakte ⚠-Hinweise, ruhigere Flächen */
+body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.sb{padding:8px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#q{padding:12px 46px;font-size:18px;border:2px solid transparent;border-radius:14px;background:var(--card)}#q::placeholder{color:var(--mut)}#q:focus{border-color:var(--acc);background:var(--bg)}
+#qx{background:transparent;right:4px}
+.chip{padding:6px 14px;font-size:13.5px;border-radius:999px}.chip.on{background:var(--fg);color:var(--bg)}
+.jb button{padding:7px 13px;border-radius:999px;font-size:13.5px;letter-spacing:.01em}.jb button:active{background:var(--line)}
+.nb{border-radius:12px}.nb b{color:var(--acc)}
+th{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:8px 4px 6px}
+td{padding:9px 5px}
+#list td:nth-child(2){font-size:14px;line-height:1.25;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#tbl{table-layout:fixed}#tbl th:first-child{width:23%}#tbl th:nth-child(n+3){width:20%}
+#list td:nth-child(n+3){font:600 16.5px/1.2 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em;overflow-wrap:anywhere}
+#list td.st{font-size:12.5px;letter-spacing:.02em}
+small.u{display:block;margin-top:5px;padding:4px 7px;border-radius:7px;background:var(--warn);color:var(--fg);font:400 11.5px/1.3 system-ui,sans-serif;text-align:left;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+td.st small.u,td.k small.u{background:rgba(0,0,0,.16);color:inherit;font-weight:500}
+.z b{font:600 15px/1.2 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}.de .z b{font-size:16.5px}
+.z i{white-space:normal;margin-top:2px}.z+.z{margin-top:4px}
+.hit{border-radius:14px}.hit.fc .zs b{font:600 22px/1.15 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.hit.fc .st{font-size:13px}
+.fvh{margin:8px 0 4px;font-size:15px;font-weight:700;color:var(--fg)}
+.dh{margin:28px 0 8px;font-size:19px;font-weight:750;letter-spacing:-.01em}.dh small{margin-top:2px;font-size:12.5px}
+.dh.gh{margin:18px 0 6px;font-size:14.5px;font-weight:650;letter-spacing:0;color:var(--mut)}
+details.paste summary{background:var(--acc);border-radius:14px;box-shadow:none}
+.load{border-radius:14px}
+.fab{background:var(--acc);box-shadow:0 4px 14px rgba(10,60,140,.35)}
+.fab2{background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.95}
+dialog{border-radius:18px;padding:18px}dialog input,dialog select,dialog textarea{border-color:transparent;background:var(--card)}dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--acc);background:var(--bg)}
+.btn{border-radius:12px;padding:12px}.zc .btn.sec{background:var(--bg)}
+button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button><nav class="jb" id="jb" aria-label="Schnellzugriff" hidden></nav></div>
 <div class="nb" id="nb" hidden><span id="nbt" role="button" tabindex="0"></span><button type="button" id="nbx" aria-label="Hinweis schließen">×</button></div>
@@ -92,6 +122,9 @@ dialog select{width:100%;box-sizing:border-box;border:2px solid var(--line);bord
 <label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
+<h3>17.12.2026</h3><ul>
+<li><b>Neues Design:</b> Nummern größer und kräftiger, ⚠-Hinweise kompakt in einem gelben Kasten, ruhigeres Suchfeld und Schnellzugriff, bessere Darstellung im Dunkelmodus; lange Nummern laufen nicht mehr über den Rand.</li>
+</ul>
 <h3>09.12.2026</h3><ul>
 <li><b>Schnellzugriff:</b> Leiste unter dem Suchfeld springt direkt zu Favoriten, Stationen, ÄrztInnen vom Dienst, Weiteren, DECT und Neu (Neuerungen); der runde Pfeil unten rechts springt ganz nach unten (und wieder nach oben).</li>
 <li><b>ÄrztInnen:</b> Schnellzugriff und Überschriften gegendert.</li>

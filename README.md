@@ -57,6 +57,21 @@ Auch alle Einträge aus der Nummerndatei (Stationen, ÄrztInnen vom Dienst, Weit
 
 Eigene Einträge und Änderungen liegen getrennt von der Nummerndatei im Gerätespeicher (Änderungen nach Stationsname bzw. Klinik) und bleiben beim erneuten Laden der Datei erhalten. Eine Änderung hat dabei Vorrang vor einer neueren Nummer aus der Datei; im Zweifel den Eintrag zurücksetzen.
 
+## Liste teilen und abgleichen
+
+Ganz unten gibt **Meine Liste teilen** die aktuelle Liste mit allen eigenen Änderungen weiter, als Datei (`.txt`, über das Teilen-Menü) oder als kopierten Text. Eigene Einträge lassen sich dabei abwählen; Favoriten und Ausblendungen werden nicht übertragen. Die App selbst lädt nichts ins Netz.
+
+Zum Einlesen den Text einfügen oder die Datei laden, genau wie die Nummerndatei. Sind schon Nummern gespeichert, öffnet sich der **Abgleich**:
+
+- **Identisch:** bleibt unverändert.
+- **Unterschiedlich** (gleicher Eintrag, andere Nummer): je Eintrag **Meine** oder **Geteilte** wählen, oder alle auf einmal. Weicht der Bereich bzw. die Funktion ab, geht auch **Beide behalten**.
+- **Neu:** wird ergänzt, einzeln abwählbar. Steht die Nummer schon unter einem anderen Namen in der Liste, weist die App darauf hin.
+- Einträge, die nur in der eigenen Liste stehen, bleiben erhalten.
+
+Vor **Übernehmen** wird nichts geändert. Eine normale Nummerndatei ersetzt die geladenen Daten weiterhin komplett.
+
+Format (nur zur Info): wie die Gesamtdatei, zusätzlich `geteilt` (Zeitstempel) und `eigene` (eigene Einträge).
+
 ## Favoriten und Datenstand
 
 Mit dem **☆** neben dem Namen (Stationen, ÄrztInnen vom Dienst, weitere Rufnummern, DECT-Liste, eigene Einträge) lässt sich ein Eintrag anpinnen. Favoriten erscheinen oben unter **★ Favoriten** in der Reihenfolge des Anpinnens, die Liste darunter bleibt unverändert. Erneutes Tippen auf den Stern löst den Favoriten. Beim Suchen ist der Favoritenbereich ausgeblendet. Favoriten liegen getrennt von Nummerndatei, eigenen Einträgen und Änderungen im Gerätespeicher und bleiben beim erneuten Laden der Datei erhalten.

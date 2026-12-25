@@ -92,6 +92,13 @@ details.paste summary{background:var(--acc);border-radius:14px;box-shadow:none}
 dialog{border-radius:18px;padding:18px}dialog input,dialog select,dialog textarea{border-color:transparent;background:var(--card)}dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--acc);background:var(--bg)}
 .btn{border-radius:12px;padding:12px}.zc .btn.sec{background:var(--bg)}
 button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.share{width:100%;border:0;color:var(--fg);font:600 15px system-ui}
+.ck{display:flex!important;align-items:center;gap:10px;font-size:14px!important;color:var(--fg)!important}.ck input{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:var(--acc)}.ck[hidden]{display:none!important}
+.btn:disabled{opacity:.45}
+#mg{max-height:none;height:min(92vh,760px);height:min(92dvh,760px)}#mg:not([open]){display:none}#mg[open]{display:flex;flex-direction:column}
+#mgl{flex:1;overflow-y:auto;overscroll-behavior:contain;margin-top:8px}#mgl h3{margin:14px 0 4px;font-size:14px}
+.cf{margin:0 0 8px;padding:8px 10px;border:0;border-radius:12px;background:var(--card);min-width:0}.cf legend{float:left;width:100%;padding:0;font-weight:700;font-size:14px}.cf .ck{clear:both;padding:7px 0;margin:0}.cf .ck+.ck{border-top:1px solid var(--line)}
+.ck span{flex:1;min-width:0;overflow-wrap:anywhere}.ck small{display:block;font-size:12px;color:var(--mut)}.ck b{font:600 16px/1.3 var(--num)}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button><nav class="jb" id="jb" aria-label="Schnellzugriff" hidden></nav></div>
 <div class="nb" id="nb" hidden><span id="nbt" role="button" tabindex="0"></span><button type="button" id="nbx" aria-label="Hinweis schließen">×</button></div>
@@ -113,6 +120,7 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, ÄrztInnen vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
+<p><b>Liste teilen:</b> Unten auf <b>Meine Liste teilen</b> tippen und die Datei oder den Text verschicken. Wer sie wie oben einfügt oder lädt und schon Nummern hat, bekommt einen <b>Abgleich</b>: Gleiches bleibt, bei Unterschieden wählt man eine Version, Neues wird ergänzt.</p>
 <p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
 <p><b>Schnellzugriff:</b> Die Leiste unter dem Suchfeld springt direkt zu den Abschnitten; der runde Pfeil <b>↓</b> über dem + springt ganz nach unten, unten angekommen mit <b>↑</b> wieder nach oben.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
@@ -120,8 +128,13 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <section id="v0"><div id="fav"></div><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
+<button class="load share" id="share" type="button" hidden>Meine Liste teilen</button>
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
+<h3>25.12.2026</h3><ul>
+<li><b>Liste teilen und abgleichen:</b> „Meine Liste teilen“ ganz unten gibt deine aktuelle Liste samt Änderungen weiter. Beim Einlesen zeigt die App, was gleich, unterschiedlich und neu ist; du wählst, welche Nummer du behältst, der Rest wird ergänzt.</li>
+<li><b>Behoben:</b> Stationen mit gleichem Kürzel (z. B. zwei Einträge C2-32) lassen sich jetzt einzeln bearbeiten, ausblenden und als Favorit anpinnen.</li>
+</ul>
 <h3>17.12.2026</h3><ul>
 <li><b>Neues Design:</b> Nummern größer und kräftiger, ⚠-Hinweise kompakt in einem gelben Kasten, ruhigeres Suchfeld und Schnellzugriff, bessere Darstellung im Dunkelmodus; lange Nummern laufen nicht mehr über den Rand.</li>
 </ul>
@@ -172,6 +185,20 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <button type="button" class="btn sec" id="rst2" hidden>Zurücksetzen auf Original</button>
 <button type="button" class="btn sec" id="hide2">Ausblenden</button>
 </form></dialog>
+<dialog id="sh"><h2>Meine Liste teilen</h2>
+<p style="margin:0;font-size:14px">Enthält alle Nummern mit deinen Änderungen, auch ausgeblendete Einträge. Favoriten bleiben bei dir. Bitte nur an KollegInnen weitergeben.</p>
+<label class="ck" id="shol"><input type="checkbox" id="sho" checked><span id="shot"></span></label>
+<p id="shm" role="status" style="margin:8px 0 0;text-align:center"></p>
+<button type="button" class="btn" id="shf">Als Datei teilen</button>
+<button type="button" class="btn sec" id="sht">Als Text kopieren</button>
+<button type="button" class="btn sec" id="shc">Schließen</button>
+</dialog>
+<dialog id="mg" aria-labelledby="mgh"><h2 id="mgh">Abgleich</h2>
+<p id="mgs" style="margin:0;font-size:13px;text-align:center"></p>
+<div class="row" id="mga"><button type="button" class="btn sec" data-all="m">Alle meine</button><button type="button" class="btn sec" data-all="t">Alle geteilten</button></div>
+<div id="mgl"></div>
+<div class="row"><button type="button" class="btn sec" id="mgc">Abbrechen</button><button type="button" class="btn" id="mgo">Übernehmen</button></div>
+</dialog>
 </main>
 <script>
 let FV={},LD=null,D=[],O=[],N={dienst:[],weitere:[]},X=[],H={},OK={},ZP=false,M={},SH=false,E=null;
@@ -180,7 +207,7 @@ const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const valid=d=>Array.isArray(d)&&d.length&&d.every(r=>Array.isArray(r)&&r.length===6&&r.every(x=>typeof x==='string'));
 const vz=z=>Array.isArray(z)&&z.length&&z.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'));
-const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
+const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&['s','h','f','c','g'].every(q=>e[q]===undefined||typeof e[q]==='string')&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
 const va=a=>Array.isArray(a)&&a.every(g=>g&&typeof g.g==='string'&&Array.isArray(g.e)&&g.e.every(r=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')));
 const vx=a=>vd(a)&&a.every(e=>typeof e.g==='string');
 const pn=x=>{if(!/\d/.test(x))return[x,''];const j=x.lastIndexOf(' ');return j>0&&/\d/.test(x.slice(j+1))?[x.slice(0,j),x.slice(j+1)]:['',x]};
@@ -192,7 +219,8 @@ const hk=(g,i)=>g==='s'?'s:'+D[i][0]+'|'+D[i][1]:g==='e'?'e:'+X[i].k+'|'+(X[i].f
 const wt=(g,i,h)=>{const k=hk(g,i);return OK[k]?'':(H[k]||h||'')};
 const wr=t=>t?`<small class="u">⚠ ${esc(t)}</small>`:'';
 const L=g=>g==='e'?X:N[GL[g]];
-const key=(g,i)=>g==='s'?'s:'+D[i][0]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
+// Gleiches Kürzel mehrfach: der erste Eintrag behält den kurzen Schlüssel, weitere bekommen den Bereich dazu
+const key=(g,i)=>g==='s'?'s:'+D[i][0]+(D.findIndex(r=>r[0]===D[i][0])<i?'|'+D[i][1]:''):g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
 const orig=(g,i)=>g==='s'?D[i].slice(0,5):L(g)[i];
 const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
 const fk=ref=>{const g=ref[0],i=+ref.slice(1);return g==='o'?'o:'+O[i][0]+'|'+O[i][1]:key(g,i)};
@@ -243,7 +271,7 @@ function ftab(){
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
 function render(){
-  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;
+  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;$('share').hidden=!D.length&&!N.dienst.length&&!N.weitere.length&&!X.length&&!O.length;
   const Z=flagged();if(!Z.length)ZP=false;
   $('zp').hidden=!Z.length;$('zp').textContent=ZP?'← Zurück zur Liste':`⚠ ${Z.length} zu prüfen`;$('zp').className='chip'+(ZP?' on':'');
   $('fav').innerHTML=ZP||words().length?'':ftab();
@@ -288,6 +316,8 @@ try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.f
 try{const d=JSON.parse(localStorage.getItem('st-fav'));if(d&&typeof d==='object'&&!Array.isArray(d))FV=d}catch(e){}
 try{const d=+localStorage.getItem('st-loaded');if(d>0)LD=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
+// Alte Änderung unter dem kurzen Schlüssel, die zu einem späteren Eintrag mit gleichem Kürzel gehört, dorthin verschieben
+D.forEach((r,i)=>{const a='s:'+r[0],k=key('s',i),m=M[a];if(k!==a&&m&&m.v&&!M[k]&&m.v[1]===r[1]&&D.find(x=>x[0]===r[0])[1]!==r[1]){M[k]=m;delete M[a]}});
 render();
 const F=[0,1,2,3,4].map(n=>$('f'+n)),G=[0,1,2,3,4].map(n=>$('g'+n));
 function idb(f){try{const r=indexedDB.open('st-backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{try{f(r.result)}catch(e){}}}catch(e){}}
@@ -348,6 +378,110 @@ $('del').onclick=()=>{if(E[0]==='o'&&confirm('Eintrag löschen?')){delete FV[fk(
 const setOk=k=>{OK[k]=1;store('st-ok',OK);render()};
 $('ok').onclick=()=>{setOk(hk('s',+E.slice(1)));$('dlg').close()};$('ok2').onclick=()=>{setOk(hk(E[0],+E.slice(1)));$('dlg2').close()};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;if(FV[k])delete FV[k];else FV[k]=1;store('st-fav',FV);render();return}const b=e.target.closest('[data-a]');if(b){if(b.dataset.a==='ok')setOk(b.dataset.k);else edit(b.dataset.r);return}const t=e.target.closest('.ed');if(t)edit(t.dataset.r)});
+// Teilen: Export im Format der Nummerndatei plus `eigene` und `geteilt`
+const eff=(g,i)=>{const m=M[key(g,i)],o=L2(g)[i];return!m||!m.v?o:g==='s'?[...m.v.slice(0,5),o[5]]:{...m.v,s:o.s,g:o.g}};
+const L2=g=>g==='s'?D:g==='o'?O:L(g);
+const all=g=>L2(g).map((x,i)=>g==='o'?[...x.slice(0,5),x[5]||'']:eff(g,i));
+const day=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+function pack(own){
+  const o={geteilt:Date.now()},h={},hd=(g,e,i)=>({...e,h:wt(g,i,e.h)||undefined});
+  if(D.length)o.stationen=all('s');
+  all('s').forEach((r,i)=>{const t=wt('s',i);if(t)h['s:'+r[0]+'|'+r[1]]=t});
+  o.dienst=all('d').map((e,i)=>hd('d',e,i));o.weitere=all('w').map((e,i)=>hd('w',e,i));
+  o.dect=[];
+  all('e').forEach((e,i)=>{
+    let g=o.dect.find(x=>x.g===e.g);if(!g)o.dect.push(g={g:e.g,e:[]});
+    const j=e.mf.findIndex(z=>z[0]==='DECT');
+    g.e.push([e.k,e.f||'',j<0?'':e.mf[j][1],e.mf.filter((z,n)=>n!==j&&(z[0]||z[1]!=='–')).map(z=>z.join(' ').trim()).join('; '),wt('e',i,e.h)]);
+  });
+  o.hinweise=h;if(own&&O.length)o.eigene=all('o');
+  return JSON.stringify(o);
+}
+$('share').onclick=()=>{$('shol').hidden=!O.length;$('shot').textContent=`Eigene Einträge mitschicken (${O.length})`;$('sho').checked=true;$('shm').textContent='';$('sh').showModal()};
+$('shc').onclick=()=>$('sh').close();
+$('shf').onclick=async()=>{
+  // .txt statt .json: Chrome teilt über das Teilen-Menü keine .json-Dateien
+  const f=new File([pack($('sho').checked)],`telefonliste-${day()}.txt`,{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});$('shm').textContent='Weitergegeben.';return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $('shm').textContent='Datei gespeichert (Downloads).';
+};
+$('sht').onclick=async()=>{try{await navigator.clipboard.writeText(pack($('sho').checked));$('shm').textContent='Kopiert. Jetzt in eine Nachricht einfügen.'}catch(e){$('shm').textContent='Kopieren nicht möglich, bitte als Datei teilen.'}};
+// Abgleich: C = Unterschiede {g,i,tg,t}, A = neue Einträge {g,t}
+let MG=null;
+const so=g=>g==='s'||g==='o';
+const cn=x=>norm(x||'').replace(/–/g,'');
+const nm=(g,x)=>so(g)?[x[0],x[1]]:[x.k,x.f||''];
+const sig=(g,x)=>{const z=a=>(a||[]).map(y=>cn(y.join(''))).filter(Boolean).sort();return JSON.stringify(so(g)?[cn(x[1]),cn(x[2]),cn(x[3])]:[cn(x.f),z(x.mf),z(x.we)])};
+const nrs=(g,x)=>(so(g)?x[2]+' '+x[3]:[...x.mf,...(x.we||[])].map(z=>z[1]).join(' ')).match(/\d{4,}/g)||[];
+function match(T){
+  const C=[],A=[];let same=0,only=0;
+  [['s','o'],['d'],['w'],['e']].forEach(gs=>{
+    const list=f=>gs.flatMap(g=>f(g).map((x,i)=>({g,i,x,a:nm(g,x).map(cn)})));
+    const m=list(all),t=list(g=>T[g]),cnt=(l,n)=>l.filter(y=>y.a[0]===n).length;
+    const pair=f=>t.forEach(y=>{if(y.m)return;const c=m.find(z=>!z.u&&f(y,z));if(c){c.u=1;y.m=c}});
+    pair((y,z)=>y.g===z.g&&y.a.join('|')===z.a.join('|'));
+    pair((y,z)=>y.a.join('|')===z.a.join('|'));
+    // Umbenannter Bereich/Funktion: nur zuordnen, wenn der Name auf beiden Seiten genau einmal vorkommt
+    pair((y,z)=>y.a[0]&&y.a[0]===z.a[0]&&cnt(m,y.a[0])===1&&cnt(t,y.a[0])===1);
+    t.forEach(y=>{if(!y.m)A.push({g:y.g,t:y.x});else if(sig(y.g,y.x)===sig(y.m.g,y.m.x))same++;else C.push({g:y.m.g,i:y.m.i,m:y.m.x,tg:y.g,t:y.x,ren:y.a[1]!==y.m.a[1]})});
+    only+=m.filter(z=>!z.u).length;
+  });
+  return{C,A,same,only};
+}
+const hint=(T,g,x)=>g==='s'?T.h['s:'+x[0]+'|'+x[1]]:g==='o'?'':T.h[g==='e'?'e:'+x.k+'|'+(x.f||''):g+':'+x.k];
+const setH=(g,i,t)=>{const k=hk(g,i);delete H[k];delete OK[k];if(t)H[k]=t};
+function put(c,T){
+  const{g,i,t}=c,ref=g+i,k0=fk(ref),fav=FV[k0];
+  if(g==='o')O[i]=t;
+  else{const m=M[k0],h=hk(g,i);delete M[k0];delete H[h];delete OK[h];L2(g)[i]=g==='e'?{...t,g:c.m.g}:t;if(m&&m.x)M[fk(ref)]={x:1};setH(g,i,hint(T,c.tg,t))}
+  if(fav&&fk(ref)!==k0){delete FV[k0];FV[fk(ref)]=1}
+}
+function ins(g,t,T){
+  const l=L2(g);let i=l.length;
+  if(g==='s'||g==='e'){const j=l.findLastIndex(x=>g==='s'?x[0]===t[0]:x.g===t.g);if(j>=0)i=j+1}
+  l.splice(i,0,t);
+  if(g!=='o'){delete M[key(g,i)];setH(g,i,hint(T,g,t))}
+}
+function saveAll(){return[['st-data',D,D.length],['st-dienst',N,1],['st-dect',X,X.length],['st-hint',H,1],['st-ok',OK,1],['st-own',O,1],['st-mod',M,1],['st-fav',FV,1]].every(([k,v,n])=>!n||store(k,v))}
+const show=(g,x,ren)=>{
+  const z=a=>a.map(([t,n])=>`${t?esc(t)+' ':''}<b>${esc(n)}</b>`).join('<br>');
+  return(ren?`<small>${esc(nm(g,x)[1]||'ohne Zusatz')}</small>`:'')+(so(g)?`Mobil <b>${esc(x[2]||'–')}</b><br>Tresen <b>${esc(x[3]||'–')}</b>`:z(x.mf)+(x.we?`<small>Wochenende</small>${z(x.we)}`:''));
+};
+const GN={s:'Station',o:'Eigener Eintrag',d:'ÄrztInnen vom Dienst',w:'Weitere Rufnummern',e:'DECT'};
+function compare(T){
+  const R=match(T);
+  if(!D.length&&!N.dienst.length&&!N.weitere.length&&!X.length&&!O.length){
+    R.A.forEach(a=>ins(a.g,a.t,T));LD=Date.now();const ok=saveAll()&&store('st-loaded',LD);render();
+    return ok?R.A.length+' Einträge gespeichert.':'Geladen, aber nicht gespeichert.';
+  }
+  if(!R.C.length&&!R.A.length)return`Abgleich: alles identisch (${R.same} Einträge), nichts zu tun.`;
+  MG={...R,T};
+  const by={};['s','o','d','w','e'].forEach(g=>all(g).forEach(x=>nrs(g,x).forEach(n=>by[n]=by[n]||nm(g,x).filter(Boolean).join(' '))));
+  $('mgs').textContent=`${R.same} identisch · ${R.C.length} unterschiedlich · ${R.A.length} neu`+(R.only?` · ${R.only} nur bei dir (bleiben)`:'');
+  $('mga').hidden=!R.C.length;$('mga').style.display=R.C.length?'':'none';
+  const opt=(n,v,t,h)=>`<label class="ck"><input type="radio" name="c${n}" value="${v}"><span><small>${t}</small>${h}</span></label>`;
+  $('mgl').innerHTML=(R.C.length?'<h3>Unterschiedlich: Welche Version behalten?</h3>':'')+R.C.map((c,n)=>`<fieldset class="cf"><legend>${esc(nm(c.g,c.m)[0]||nm(c.g,c.m)[1])}${!c.ren&&nm(c.g,c.m)[0]&&nm(c.g,c.m)[1]?' · '+esc(nm(c.g,c.m)[1]):''}</legend>${opt(n,'m','Meine',show(c.g,c.m,c.ren))}${opt(n,'t','Geteilte',show(c.tg,c.t,c.ren))}${c.ren?opt(n,'b','Beide behalten',''):''}</fieldset>`).join('')
+    +(R.A.length?'<h3>Neu: wird ergänzt</h3>':'')+R.A.map((a,n)=>{const d=nrs(a.g,a.t).find(x=>by[x]);return`<div class="cf"><label class="ck"><input type="checkbox" name="a${n}" checked><span><small>${GN[a.g]}</small>${esc(nm(a.g,a.t).filter(Boolean).join(' · '))}<br>${show(a.g,a.t)}${d?`<small class="u">Nummer ${esc(d)} steht bei dir schon unter „${esc(by[d])}“</small>`:''}</span></label></div>`}).join('');
+  open1();$('mg').showModal();$('mgl').scrollTop=0;
+  return'Abgleich geöffnet.';
+}
+const pick=n=>{const r=$('mgl').querySelector(`[name=c${n}]:checked`);return r&&r.value};
+function open1(){const n=MG.C.filter((c,i)=>!pick(i)).length;$('mgo').disabled=n>0;$('mgo').textContent=n?`Noch ${n} offen`:'Übernehmen'}
+$('mgl').onchange=open1;
+$('mga').onclick=e=>{const b=e.target.closest('[data-all]');if(!b)return;$('mgl').querySelectorAll(`[type=radio][value=${b.dataset.all}]`).forEach(r=>r.checked=true);open1()};
+$('mgc').onclick=()=>$('mg').close();
+$('mg').onclose=()=>{if(MG){MG=null;$('msg').textContent='Abgleich abgebrochen, nichts geändert.'}};
+$('mgo').onclick=()=>{
+  const{C,A,T}=MG,ch=C.map((c,n)=>pick(n)),add=A.filter((a,n)=>$('mgl').querySelector(`[name=a${n}]`).checked);
+  C.forEach((c,n)=>{if(ch[n]==='t')put(c,T)});
+  C.forEach((c,n)=>{if(ch[n]==='b')ins(c.tg,c.t,T)});add.forEach(a=>ins(a.g,a.t,T));
+  const k=ch.filter(x=>x==='t').length,b=ch.filter(x=>x==='b').length+add.length;
+  MG=null;const ok=saveAll();render();$('mg').close();
+  $('msg').textContent=ok?`Abgleich gespeichert: ${k} geändert, ${b} ergänzt.`:'Abgleich übernommen, aber nicht gespeichert.';
+};
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
@@ -358,6 +492,10 @@ function load(t){
     if(d.dienst!==undefined||d.weitere!==undefined){const a=d.dienst||[],b=d.weitere||[];if(!vd(a)||!vd(b))return bad;dn={dienst:a,weitere:b}}
     if(d.dect!==undefined){if(!va(d.dect))return bad;xd=cvd(d.dect)}
     if(d.hinweise!==undefined){if(!d.hinweise||typeof d.hinweise!=='object'||Array.isArray(d.hinweise)||!Object.values(d.hinweise).every(x=>typeof x==='string'))return bad;hw=d.hinweise}
+    if(d.geteilt!==undefined){
+      const ow=d.eigene||[];if(!Array.isArray(ow)||ow.length&&!valid(ow))return bad;
+      return compare({s:st||[],o:ow,d:dn?dn.dienst:[],w:dn?dn.weitere:[],e:xd||[],h:hw||{}});
+    }
     if(!st&&!dn&&!xd&&!hw)return bad;
   }else return bad;
   if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}LD=Date.now();render();
@@ -372,7 +510,7 @@ $('file').onchange=async e=>{
 $('take').onclick=()=>{
   const t=$('txt').value;if(!t.trim()){$('msg').textContent='Textfeld ist leer.';return}
   const m=load(t);$('msg').textContent=m;
-  if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
+  if(/gespeichert|Geladen|Abgleich/.test(m)){$('txt').value='';$('paste').open=false}
 };
 if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let rl=false;
   sw.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;bk();location.reload()});

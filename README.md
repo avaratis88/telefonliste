@@ -66,11 +66,14 @@ Zum Einlesen den Text einfügen oder die Datei laden, genau wie die Nummerndatei
 - **Identisch:** bleibt unverändert.
 - **Unterschiedlich** (gleicher Eintrag, andere Nummer): je Eintrag **Meine** oder **Geteilte** wählen, oder alle auf einmal. Weicht der Bereich bzw. die Funktion ab, geht auch **Beide behalten**.
 - **Neu:** wird ergänzt, einzeln abwählbar. Steht die Nummer schon unter einem anderen Namen in der Liste, weist die App darauf hin.
+- **Ändern** neben jeder Version öffnet die Nummern zum Anpassen, bevor sie übernommen werden. Angepasste Einträge aus der Nummerndatei gelten danach als **geändert**.
 - Einträge, die nur in der eigenen Liste stehen, bleiben erhalten.
 
 Vor **Übernehmen** wird nichts geändert. Eine normale Nummerndatei ersetzt die geladenen Daten weiterhin komplett.
 
-Format (nur zur Info): wie die Gesamtdatei, zusätzlich `geteilt` (Zeitstempel) und `eigene` (eigene Einträge).
+**Per QR-Code:** Im Teilen-Fenster **Als QR-Code zeigen** wählen, auf dem anderen Handy ganz unten **Liste per QR-Code scannen**. Die Liste wird komprimiert auf mehrere Codes verteilt, die im Wechsel laufen; die Reihenfolge beim Scannen ist egal. Wahlweise die ganze Liste oder nur Eigenes und Geändertes. Danach folgt derselbe Abgleich. Das klappt auch ohne Netz, die Kamerabilder bleiben auf dem Gerät. Die QR-Bibliotheken liegen in `lib/` (Lizenzen in `lib/LIZENZEN.txt`).
+
+Format (nur zur Info): wie die Gesamtdatei, zusätzlich `geteilt` (Zeitstempel) und `eigene` (eigene Einträge) und `teil` (nur Eigenes und Geändertes).
 
 ## Favoriten und Datenstand
 

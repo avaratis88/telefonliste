@@ -92,6 +92,17 @@ details.paste summary{background:var(--acc);border-radius:14px;box-shadow:none}
 dialog{border-radius:18px;padding:18px}dialog input,dialog select,dialog textarea{border-color:transparent;background:var(--card)}dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--acc);background:var(--bg)}
 .btn{border-radius:12px;padding:12px}.zc .btn.sec{background:var(--bg)}
 button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.share{width:100%;border:0;color:var(--fg);font:600 15px system-ui}
+.ck{display:flex!important;align-items:center;gap:10px;font-size:14px!important;color:var(--fg)!important}.ck input{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:var(--acc)}.ck[hidden]{display:none!important}
+.btn:disabled{opacity:.45}
+#mg{max-height:none;height:min(92vh,760px);height:min(92dvh,760px)}#mg:not([open]){display:none}#mg[open]{display:flex;flex-direction:column}
+#mgl{flex:1;overflow-y:auto;overscroll-behavior:contain;margin-top:8px}#mgl h3{margin:14px 0 4px;font-size:14px}
+.cf{margin:0 0 8px;padding:8px 10px;border:0;border-radius:12px;background:var(--card);min-width:0}.cf legend{float:left;width:100%;padding:0;font-weight:700;font-size:14px}.cf .ck{clear:both;padding:7px 0;margin:0}.cf .ck+.ck{border-top:1px solid var(--line)}
+.op{clear:both;display:flex;align-items:center;gap:8px}.op+.op,.ep+.op{border-top:1px solid var(--line)}.cf .op .ck{flex:1;min-width:0;border:0}.eb{flex:none;padding:7px 11px;border:0;border-radius:999px;background:var(--bg);color:var(--acc);font:600 13px system-ui;cursor:pointer}
+.ep{padding:0 0 10px 30px}.ep label{margin-top:4px}.ep input{background:var(--bg)}#mge:empty{display:none}
+.qb{display:block;width:100%;max-width:340px;aspect-ratio:1;margin:10px auto 0;border-radius:12px;background:#fff;object-fit:cover;image-rendering:pixelated}video.qb{background:#000;image-rendering:auto}
+.pg{height:6px;margin:10px 0 0;border-radius:3px;background:var(--card);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.ck span{flex:1;min-width:0;overflow-wrap:anywhere}.ck small{display:block;font-size:12px;color:var(--mut)}.ck b{font:600 16px/1.3 var(--num)}
 </style></head><body><main>
 <div class="sb" role="search"><div class="qw"><input id="q" type="search" placeholder="Suche: Station, Name, Nummer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suche"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div><button class="chip" id="zp" type="button" hidden></button><nav class="jb" id="jb" aria-label="Schnellzugriff" hidden></nav></div>
 <div class="nb" id="nb" hidden><span id="nbt" role="button" tabindex="0"></span><button type="button" id="nbx" aria-label="Hinweis schließen">×</button></div>
@@ -113,6 +124,7 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <p>Mit dem blauen <b>+</b> unten rechts eigene Einträge anlegen. Sie sind mit <b>eigen</b> markiert.</p>
 <p>Jeder Eintrag lässt sich durch <b>Antippen</b> bearbeiten, auch Stationen, ÄrztInnen vom Dienst und weitere Rufnummern aus der Nummerndatei. Geänderte Einträge sind mit <b>geändert</b> markiert; <b>Zurücksetzen</b> stellt das Original wieder her. Nicht benötigte Einträge lassen sich <b>ausblenden</b> und unter der Liste wieder einblenden. Eigene Einträge und Änderungen bleiben beim erneuten Laden der Nummerndatei erhalten.</p>
 <p>Die Nummern bleiben nur lokal auf diesem Gerät gespeichert und stehen nicht im Netz. Die App bittet den Browser, die Daten dauerhaft zu behalten, und legt intern eine zweite Kopie an, aus der sie sich nach einer Teilbereinigung selbst wiederherstellt. Diese Anleitung verschwindet danach.</p>
+<p><b>Liste teilen:</b> Unten auf <b>Meine Liste teilen</b> tippen und die Liste als Datei oder Text verschicken oder als <b>QR-Code</b> zeigen, den das andere Handy unten mit <b>Liste per QR-Code scannen</b> einliest. Wer schon Nummern hat, bekommt dabei einen <b>Abgleich</b>: Gleiches bleibt, bei Unterschieden wählt man eine Version, Neues wird ergänzt. Mit <b>Ändern</b> lassen sich Nummern dabei gleich anpassen.</p>
 <p><b>Favoriten:</b> Mit dem <b>☆</b> neben dem Namen einen Eintrag anpinnen; er erscheint dann oben unter <b>★ Favoriten</b>. Erneut tippen löst ihn wieder.</p>
 <p><b>Schnellzugriff:</b> Die Leiste unter dem Suchfeld springt direkt zu den Abschnitten; der runde Pfeil <b>↓</b> über dem + springt ganz nach unten, unten angekommen mit <b>↑</b> wieder nach oben.</p>
 <p><b>MadeByJeff</b>, Feedback erwünscht!</p>
@@ -120,8 +132,15 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <section id="v0"><div id="fav"></div><p id="none" hidden>Kein Treffer.</p><table id="tbl"><thead><tr><th>Station</th><th>Bereich</th><th>Mobil</th><th>Tresen</th></tr></thead><tbody id="list"></tbody></table><div id="dn"></div></section>
 <details class="paste" id="paste"><summary>Nummern als Text einfügen</summary><textarea id="txt" placeholder="Kompletten Inhalt der Nummerndatei hier einfügen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="take">Übernehmen</button></details>
 <label class="load">Nummerndatei laden (.json)<input id="file" type="file" hidden></label>
+<button class="load share" id="scan" type="button">Liste per QR-Code scannen</button>
+<button class="load share" id="share" type="button" hidden>Meine Liste teilen</button>
 <p id="msg" role="status"></p><p id="ld"></p>
 <details class="news" id="news"><summary>Neuerungen</summary>
+<h3>25.12.2026</h3><ul>
+<li><b>Liste teilen und abgleichen:</b> „Meine Liste teilen“ ganz unten gibt deine aktuelle Liste samt Änderungen weiter. Beim Einlesen zeigt die App, was gleich, unterschiedlich und neu ist; du wählst, welche Nummer du behältst, der Rest wird ergänzt. Mit „Ändern“ passt du Nummern gleich im Abgleich an.</li>
+<li><b>Teilen per QR-Code:</b> Ein Handy zeigt die Liste als QR-Code, das andere scannt sie direkt in der App. Funktioniert auch ohne Netz.</li>
+<li><b>Behoben:</b> Stationen mit gleichem Kürzel (z. B. zwei Einträge C2-32) lassen sich jetzt einzeln bearbeiten, ausblenden und als Favorit anpinnen.</li>
+</ul>
 <h3>17.12.2026</h3><ul>
 <li><b>Neues Design:</b> Nummern größer und kräftiger, ⚠-Hinweise kompakt in einem gelben Kasten, ruhigeres Suchfeld und Schnellzugriff, bessere Darstellung im Dunkelmodus; lange Nummern laufen nicht mehr über den Rand.</li>
 </ul>
@@ -172,6 +191,36 @@ button:focus-visible,summary:focus-visible,.load:focus-within{outline:2px solid 
 <button type="button" class="btn sec" id="rst2" hidden>Zurücksetzen auf Original</button>
 <button type="button" class="btn sec" id="hide2">Ausblenden</button>
 </form></dialog>
+<dialog id="sh"><h2>Meine Liste teilen</h2>
+<p style="margin:0;font-size:14px">Enthält alle Nummern mit deinen Änderungen, auch ausgeblendete Einträge. Favoriten bleiben bei dir. Bitte nur an KollegInnen weitergeben.</p>
+<label class="ck" id="shol"><input type="checkbox" id="sho" checked><span id="shot"></span></label>
+<p id="shm" role="status" style="margin:8px 0 0;text-align:center"></p>
+<button type="button" class="btn" id="shf">Als Datei teilen</button>
+<button type="button" class="btn" id="shq">Als QR-Code zeigen</button>
+<button type="button" class="btn sec" id="sht">Als Text kopieren</button>
+<button type="button" class="btn sec" id="shc">Schließen</button>
+</dialog>
+<dialog id="qs"><h2>QR-Code zeigen</h2>
+<p style="margin:0;font-size:14px">In der App auf dem anderen Handy unten <b>Liste per QR-Code scannen</b> antippen und auf dieses Bild halten.</p>
+<select id="qsw" aria-label="Umfang"><option value="">Ganze Liste</option><option value="1">Nur Eigenes und Geändertes</option></select>
+<canvas class="qb" id="qsc" role="img" aria-label="QR-Code"></canvas>
+<p id="qsm" role="status" style="margin:8px 0 0;text-align:center;font-size:13px"></p>
+<button type="button" class="btn sec" id="qsx">Schließen</button>
+</dialog>
+<dialog id="qr"><h2>QR-Code scannen</h2>
+<p style="margin:0;font-size:14px">Auf dem anderen Handy <b>Meine Liste teilen</b> und dann <b>Als QR-Code zeigen</b> wählen. Kamera ruhig darauf halten, bis alle Teile gelesen sind.</p>
+<video class="qb" id="qrv" playsinline muted></video>
+<div class="pg"><i id="qrp"></i></div>
+<p id="qrm" role="status" style="margin:8px 0 0;text-align:center;font-size:13px"></p>
+<button type="button" class="btn sec" id="qrx">Abbrechen</button>
+</dialog>
+<dialog id="mg" aria-labelledby="mgh"><h2 id="mgh">Abgleich</h2>
+<p id="mgs" style="margin:0;font-size:13px;text-align:center"></p>
+<div class="row" id="mga"><button type="button" class="btn sec" data-all="m">Alle meine</button><button type="button" class="btn sec" data-all="t">Alle geteilten</button></div>
+<div id="mgl"></div>
+<p id="mge" role="status" style="margin:8px 0 0;text-align:center;font-size:13px"></p>
+<div class="row"><button type="button" class="btn sec" id="mgc">Abbrechen</button><button type="button" class="btn" id="mgo">Übernehmen</button></div>
+</dialog>
 </main>
 <script>
 let FV={},LD=null,D=[],O=[],N={dienst:[],weitere:[]},X=[],H={},OK={},ZP=false,M={},SH=false,E=null;
@@ -180,7 +229,7 @@ const norm=t=>t.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const valid=d=>Array.isArray(d)&&d.length&&d.every(r=>Array.isArray(r)&&r.length===6&&r.every(x=>typeof x==='string'));
 const vz=z=>Array.isArray(z)&&z.length&&z.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'));
-const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
+const vd=a=>Array.isArray(a)&&a.every(e=>e&&typeof e.k==='string'&&['s','h','f','c','g'].every(q=>e[q]===undefined||typeof e[q]==='string')&&vz(e.mf)&&(e.we===undefined||vz(e.we)));
 const va=a=>Array.isArray(a)&&a.every(g=>g&&typeof g.g==='string'&&Array.isArray(g.e)&&g.e.every(r=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')));
 const vx=a=>vd(a)&&a.every(e=>typeof e.g==='string');
 const pn=x=>{if(!/\d/.test(x))return[x,''];const j=x.lastIndexOf(' ');return j>0&&/\d/.test(x.slice(j+1))?[x.slice(0,j),x.slice(j+1)]:['',x]};
@@ -192,7 +241,8 @@ const hk=(g,i)=>g==='s'?'s:'+D[i][0]+'|'+D[i][1]:g==='e'?'e:'+X[i].k+'|'+(X[i].f
 const wt=(g,i,h)=>{const k=hk(g,i);return OK[k]?'':(H[k]||h||'')};
 const wr=t=>t?`<small class="u">⚠ ${esc(t)}</small>`:'';
 const L=g=>g==='e'?X:N[GL[g]];
-const key=(g,i)=>g==='s'?'s:'+D[i][0]:g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
+// Gleiches Kürzel mehrfach: der erste Eintrag behält den kurzen Schlüssel, weitere bekommen den Bereich dazu
+const key=(g,i)=>g==='s'?'s:'+D[i][0]+(D.findIndex(r=>r[0]===D[i][0])<i?'|'+D[i][1]:''):g==='e'?'e:'+X[i].k+'|'+(X[i].f||''):g+':'+L(g)[i].k;
 const orig=(g,i)=>g==='s'?D[i].slice(0,5):L(g)[i];
 const flag=f=>f?`<span class="${f==='eigen'?'own':'mod'}">${f}</span>`:'';
 const fk=ref=>{const g=ref[0],i=+ref.slice(1);return g==='o'?'o:'+O[i][0]+'|'+O[i][1]:key(g,i)};
@@ -243,7 +293,7 @@ function ftab(){
 const words=()=>$('q').value.split(/\s+/).map(norm).filter(Boolean);
 const hit=(f,w)=>w.every(x=>f.some(y=>norm(y).includes(x)));
 function render(){
-  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;
+  $('help').hidden=D.length+N.dienst.length+N.weitere.length+X.length>0;$('share').hidden=!D.length&&!N.dienst.length&&!N.weitere.length&&!X.length&&!O.length;
   const Z=flagged();if(!Z.length)ZP=false;
   $('zp').hidden=!Z.length;$('zp').textContent=ZP?'← Zurück zur Liste':`⚠ ${Z.length} zu prüfen`;$('zp').className='chip'+(ZP?' on':'');
   $('fav').innerHTML=ZP||words().length?'':ftab();
@@ -288,6 +338,8 @@ try{const d=JSON.parse(localStorage.getItem('st-own'));if(Array.isArray(d))O=d.f
 try{const d=JSON.parse(localStorage.getItem('st-fav'));if(d&&typeof d==='object'&&!Array.isArray(d))FV=d}catch(e){}
 try{const d=+localStorage.getItem('st-loaded');if(d>0)LD=d}catch(e){}
 try{const d=JSON.parse(localStorage.getItem('st-mod'));if(d&&typeof d==='object'&&!Array.isArray(d))M=d}catch(e){}
+// Alte Änderung unter dem kurzen Schlüssel, die zu einem späteren Eintrag mit gleichem Kürzel gehört, dorthin verschieben
+D.forEach((r,i)=>{const a='s:'+r[0],k=key('s',i),m=M[a];if(k!==a&&m&&m.v&&!M[k]&&m.v[1]===r[1]&&D.find(x=>x[0]===r[0])[1]!==r[1]){M[k]=m;delete M[a]}});
 render();
 const F=[0,1,2,3,4].map(n=>$('f'+n)),G=[0,1,2,3,4].map(n=>$('g'+n));
 function idb(f){try{const r=indexedDB.open('st-backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{try{f(r.result)}catch(e){}}}catch(e){}}
@@ -348,6 +400,218 @@ $('del').onclick=()=>{if(E[0]==='o'&&confirm('Eintrag löschen?')){delete FV[fk(
 const setOk=k=>{OK[k]=1;store('st-ok',OK);render()};
 $('ok').onclick=()=>{setOk(hk('s',+E.slice(1)));$('dlg').close()};$('ok2').onclick=()=>{setOk(hk(E[0],+E.slice(1)));$('dlg2').close()};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;if(FV[k])delete FV[k];else FV[k]=1;store('st-fav',FV);render();return}const b=e.target.closest('[data-a]');if(b){if(b.dataset.a==='ok')setOk(b.dataset.k);else edit(b.dataset.r);return}const t=e.target.closest('.ed');if(t)edit(t.dataset.r)});
+// Teilen: Export im Format der Nummerndatei plus `eigene` und `geteilt`
+const eff=(g,i)=>{const m=M[key(g,i)],o=L2(g)[i];return!m||!m.v?o:g==='s'?[...m.v.slice(0,5),o[5]]:{...m.v,s:o.s,g:o.g}};
+const L2=g=>g==='s'?D:g==='o'?O:L(g);
+const all=g=>L2(g).map((x,i)=>g==='o'?[...x.slice(0,5),x[5]||'']:eff(g,i));
+const day=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+function pack(own,part){
+  // part: nur geänderte Einträge (und eigene), Kennung `teil`
+  const ch=(g,i)=>!part||!!(M[key(g,i)]&&M[key(g,i)].v),sel=g=>all(g).map((x,i)=>[x,i]).filter(([,i])=>ch(g,i));
+  const o={geteilt:Date.now(),...(part?{teil:1}:{})},h={},hd=(g,e,i)=>({...e,h:wt(g,i,e.h)||undefined});
+  const S=sel('s');if(S.length)o.stationen=S.map(([r])=>r);
+  S.forEach(([r,i])=>{const t=wt('s',i);if(t)h['s:'+r[0]+'|'+r[1]]=t});
+  o.dienst=sel('d').map(([e,i])=>hd('d',e,i));o.weitere=sel('w').map(([e,i])=>hd('w',e,i));
+  o.dect=[];
+  sel('e').forEach(([e,i])=>{
+    let g=o.dect.find(x=>x.g===e.g);if(!g)o.dect.push(g={g:e.g,e:[]});
+    const j=e.mf.findIndex(z=>z[0]==='DECT');
+    g.e.push([e.k,e.f||'',j<0?'':e.mf[j][1],e.mf.filter((z,n)=>n!==j&&(z[0]||z[1]!=='–')).map(z=>z.join(' ').trim()).join('; '),wt('e',i,e.h)]);
+  });
+  o.hinweise=h;if(own&&O.length)o.eigene=all('o');
+  return JSON.stringify(o);
+}
+$('share').onclick=()=>{$('shol').hidden=!O.length;$('shot').textContent=`Eigene Einträge mitschicken (${O.length})`;$('sho').checked=true;$('shm').textContent='';$('sh').showModal()};
+$('shc').onclick=()=>$('sh').close();
+$('shf').onclick=async()=>{
+  // .txt statt .json: Chrome teilt über das Teilen-Menü keine .json-Dateien
+  const f=new File([pack($('sho').checked)],`telefonliste-${day()}.txt`,{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});$('shm').textContent='Weitergegeben.';return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $('shm').textContent='Datei gespeichert (Downloads).';
+};
+$('sht').onclick=async()=>{try{await navigator.clipboard.writeText(pack($('sho').checked));$('shm').textContent='Kopiert. Jetzt in eine Nachricht einfügen.'}catch(e){$('shm').textContent='Kopieren nicht möglich, bitte als Datei teilen.'}};
+// QR: Liste gepackt (gzip) auf mehrere Codes verteilt, die im Wechsel laufen.
+// Kopf je Code: 'S','T', Format (1 = gzip, 0 = roh), Kennung (2 Byte), Nummer, Anzahl
+const QN=360,QH=7,QT=350;
+const lib=(f,n)=>window[n]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/'+f;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(f))};document.head.append(s)});
+const zip=async(b,C)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new C('gzip'))).arrayBuffer());
+async function frames(t){
+  let b=new TextEncoder().encode(t),z=0;
+  if(window.CompressionStream){b=await zip(b,CompressionStream);z=1}
+  const n=Math.ceil(b.length/QN),id=crypto.getRandomValues(new Uint8Array(2));
+  if(n>255)return null;
+  return Array.from({length:n},(_,i)=>Uint8Array.from([83,84,z,...id,i,n,...b.subarray(i*QN,(i+1)*QN)]));
+}
+function drawQR(c,b){
+  const q=qrcode(0,'L');q.addData(String.fromCharCode(...b),'Byte');q.make();
+  const n=q.getModuleCount(),s=Math.max(4,Math.ceil(680/(n+8))),x=c.getContext('2d');c.width=c.height=(n+8)*s;
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*s,(r+4)*s,s,s);
+}
+let QI=0,QG=0,WL=null;
+async function showQR(){
+  clearInterval(QI);const g=++QG;$('qsm').textContent='QR-Code wird erstellt …';
+  try{
+    await lib('qrcode.js','qrcode');const F=await frames(pack($('sho').checked,!!$('qsw').value));if(g!==QG||!$('qs').open)return;
+    if(!F){$('qsm').textContent='Liste zu groß für QR-Codes, bitte als Datei teilen.';return}
+    let i=0;const step=()=>{drawQR($('qsc'),F[i]);i=(i+1)%F.length};step();
+    if(F.length>1)QI=setInterval(step,QT);
+    $('qsm').textContent=F.length>1?`${F.length} Codes laufen im Wechsel, ein Durchlauf dauert ca. ${Math.ceil(F.length*QT/1000)} Sekunden.`:'Ein Code genügt.';
+  }catch(e){if(g===QG)$('qsm').textContent='QR-Code konnte nicht erstellt werden, bitte als Datei teilen.'}
+}
+$('shq').onclick=()=>{
+  const n=Object.values(M).filter(m=>m.v).length+($('sho').checked?O.length:0);
+  $('qsw').value='';$('qsw').options[1].disabled=!n;$('sh').close();$('qs').showModal();showQR();
+  try{navigator.wakeLock.request('screen').then(l=>{if($('qs').open)WL=l;else l.release()}).catch(()=>{})}catch(e){}
+};
+$('qsw').onchange=showQR;$('qsx').onclick=()=>$('qs').close();
+$('qs').onclose=()=>{QG++;clearInterval(QI);if(WL){WL.release();WL=null}};
+let QS=null,QC=0;
+function stopScan(){QC++;if(QS)QS.getTracks().forEach(t=>t.stop());QS=null;$('qrv').srcObject=null}
+$('qr').onclose=stopScan;$('qrx').onclick=()=>$('qr').close();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('qr').open)$('qr').close()});
+$('scan').onclick=async()=>{
+  const c=++QC,say=t=>{if(c===QC)$('qrm').textContent=t};$('qrp').style.width='0';$('qrm').textContent='Kamera startet …';$('qr').showModal();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return say('Kamera hier nicht verfügbar. Bitte die Liste als Text einfügen.');
+  try{await lib('jsqr.js','jsQR')}catch(e){return say('Scanner konnte nicht geladen werden. Bitte einmal mit Netz öffnen.')}
+  let s;
+  try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}})}
+  catch(e){return say(e.name==='NotAllowedError'?'Kein Zugriff auf die Kamera. Bitte in den Einstellungen erlauben.':'Kamera nicht verfügbar.')}
+  if(c!==QC){s.getTracks().forEach(t=>t.stop());return}
+  QS=s;const v=$('qrv');v.srcObject=s;v.play().catch(()=>{});say('Suche QR-Code …');
+  const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});let id='',P=[],got=0;
+  const tick=async()=>{
+    if(c!==QC)return;
+    const w=Math.min(v.videoWidth,v.videoHeight);
+    if(w){
+      const k=Math.min(w,720);if(cv.width!==k)cv.width=cv.height=k;
+      x.drawImage(v,(v.videoWidth-w)/2,(v.videoHeight-w)/2,w,w,0,0,k,k);
+      const r=jsQR(x.getImageData(0,0,k,k).data,k,k,{inversionAttempts:'dontInvert'}),b=r&&r.binaryData;
+      if(b&&b.length){
+        if(b[0]!==83||b[1]!==84||b[2]>1||b.length<=QH||b[5]>=b[6]){if(!got)say('Das ist kein QR-Code aus dieser App.')}
+        else{
+          const h=b.slice(2,5).join()+','+b[6];if(h!==id){id=h;P=[];got=0}
+          if(!P[b[5]]){P[b[5]]=Uint8Array.from(b.slice(QH));got++;$('qrp').style.width=got/b[6]*100+'%';say(`${got} von ${b[6]} Teilen gelesen`)}
+          if(got===b[6]){
+            const all=new Blob(P);let t;
+            try{
+              if(b[2]&&!window.DecompressionStream){stopScan();$('qrm').textContent='Dein Browser ist dafür zu alt. Bitte die Liste als Text einfügen.';return}
+              t=b[2]?new TextDecoder().decode(await zip(all,DecompressionStream)):await all.text();
+            }catch(e){id='';P=[];got=0;$('qrp').style.width='0';say('Lesefehler, bitte weiter draufhalten.')}
+            if(t&&c===QC){$('qr').close();$('msg').textContent=load(t);if(!$('mg').open)$('msg').scrollIntoView({block:'center'});return}
+          }
+        }
+      }
+    }
+    setTimeout(tick,30);
+  };
+  tick();
+};
+// Abgleich: C = Unterschiede {g,i,tg,t}, A = neue Einträge {g,t}
+let MG=null;
+const so=g=>g==='s'||g==='o';
+const cn=x=>norm(x||'').replace(/–/g,'');
+const nm=(g,x)=>so(g)?[x[0],x[1]]:[x.k,x.f||''];
+const sig=(g,x)=>{const z=a=>(a||[]).map(y=>cn(y.join(''))).filter(Boolean).sort();return JSON.stringify(so(g)?[cn(x[1]),cn(x[2]),cn(x[3])]:[cn(x.f),z(x.mf),z(x.we)])};
+const nrs=(g,x)=>(so(g)?x[2]+' '+x[3]:[...x.mf,...(x.we||[])].map(z=>z[1]).join(' ')).match(/\d{4,}/g)||[];
+function match(T){
+  const C=[],A=[];let same=0,only=0;
+  [['s','o'],['d'],['w'],['e']].forEach(gs=>{
+    const list=f=>gs.flatMap(g=>f(g).map((x,i)=>({g,i,x,a:nm(g,x).map(cn)})));
+    const m=list(all),t=list(g=>T[g]),cnt=(l,n)=>l.filter(y=>y.a[0]===n).length;
+    const pair=f=>t.forEach(y=>{if(y.m)return;const c=m.find(z=>!z.u&&f(y,z));if(c){c.u=1;y.m=c}});
+    pair((y,z)=>y.g===z.g&&y.a.join('|')===z.a.join('|'));
+    pair((y,z)=>y.a.join('|')===z.a.join('|'));
+    // Umbenannter Bereich/Funktion: nur zuordnen, wenn der Name auf beiden Seiten genau einmal vorkommt
+    pair((y,z)=>y.a[0]&&y.a[0]===z.a[0]&&cnt(m,y.a[0])===1&&cnt(t,y.a[0])===1);
+    t.forEach(y=>{if(!y.m)A.push({g:y.g,t:y.x});else if(sig(y.g,y.x)===sig(y.m.g,y.m.x))same++;else C.push({g:y.m.g,i:y.m.i,m:y.m.x,tg:y.g,t:y.x,ren:y.a[1]!==y.m.a[1]})});
+    only+=m.filter(z=>!z.u).length;
+  });
+  return{C,A,same,only};
+}
+const hint=(T,g,x)=>g==='s'?T.h['s:'+x[0]+'|'+x[1]]:g==='o'?'':T.h[g==='e'?'e:'+x.k+'|'+(x.f||''):g+':'+x.k];
+const setH=(g,i,t)=>{const k=hk(g,i);delete H[k];delete OK[k];if(t)H[k]=t};
+function put(c,T){
+  const{g,i,t}=c,ref=g+i,k0=fk(ref),fav=FV[k0];
+  if(g==='o')O[i]=t;
+  else{const m=M[k0],h=hk(g,i);delete M[k0];delete H[h];delete OK[h];L2(g)[i]=g==='e'?{...t,g:c.m.g}:t;if(m&&m.x)M[fk(ref)]={x:1};setH(g,i,hint(T,c.tg,t))}
+  if(fav&&fk(ref)!==k0){delete FV[k0];FV[fk(ref)]=1}
+}
+function ins(g,t,T){
+  const l=L2(g);let i=l.length;
+  if(g==='s'||g==='e'){const j=l.findLastIndex(x=>g==='s'?x[0]===t[0]:x.g===t.g);if(j>=0)i=j+1}
+  l.splice(i,0,t);
+  if(g!=='o'){delete M[key(g,i)];setH(g,i,hint(T,g,t))}
+  return i;
+}
+// Im Abgleich angepasste Nummern gelten wie eine eigene Änderung („geändert“)
+function ovr(g,i,x){
+  if(g==='o'){O[i]=x;return}
+  const k=key(g,i),v=g==='s'?x.slice(0,5):{...x};if(g!=='s'){delete v.s;delete v.g}
+  M[k]={...(M[k]&&M[k].x?{x:1}:{}),v};
+}
+const fields=(g,x)=>so(g)?[['Mobil',x[2]],['Tresen',x[3]]]:[...x.mf.map(z=>[z[0]||'Nummer',z[1]]),...(x.we||[]).map(z=>['Wochenende'+(z[0]?' '+z[0]:''),z[1]])];
+// null = nicht angepasst, false = keine Nummer übrig
+function edited(id,g,x){
+  const p=$('ep-'+id);if(!p||p.hidden)return null;
+  const v=[...p.querySelectorAll('input')].map(f=>f.value.trim());
+  if(v.every((y,n)=>y===fields(g,x)[n][1]))return null;
+  if(so(g))return v[0]||v[1]?[...x.slice(0,2),v[0],v[1],...x.slice(4)]:false;
+  const n=x.mf.length,f=(a,o)=>a.map((z,j)=>[z[0],v[o+j]]).filter(z=>z[1]),y={...x,mf:f(x.mf,0)};
+  if(x.we){y.we=f(x.we,n);if(!y.we.length)delete y.we}
+  return y.mf.length?y:false;
+}
+const eb=id=>`<button type="button" class="eb" data-ed="${id}" aria-expanded="false" aria-controls="ep-${id}">Ändern</button>`;
+const ep=(id,g,x)=>`<div class="ep" id="ep-${id}" hidden>${fields(g,x).map(([l,v])=>`<label>${esc(l)}<input value="${esc(v)}" autocomplete="off"${/^\d*$/.test(v)?' inputmode="tel"':''}></label>`).join('')}</div>`;
+function saveAll(){return[['st-data',D,D.length],['st-dienst',N,1],['st-dect',X,X.length],['st-hint',H,1],['st-ok',OK,1],['st-own',O,1],['st-mod',M,1],['st-fav',FV,1]].every(([k,v,n])=>!n||store(k,v))}
+const show=(g,x,ren)=>{
+  const z=a=>a.map(([t,n])=>`${t?esc(t)+' ':''}<b>${esc(n)}</b>`).join('<br>');
+  return(ren?`<small>${esc(nm(g,x)[1]||'ohne Zusatz')}</small>`:'')+(so(g)?`Mobil <b>${esc(x[2]||'–')}</b><br>Tresen <b>${esc(x[3]||'–')}</b>`:z(x.mf)+(x.we?`<small>Wochenende</small>${z(x.we)}`:''));
+};
+const GN={s:'Station',o:'Eigener Eintrag',d:'ÄrztInnen vom Dienst',w:'Weitere Rufnummern',e:'DECT'};
+function compare(T){
+  const R=match(T);
+  if(!D.length&&!N.dienst.length&&!N.weitere.length&&!X.length&&!O.length){
+    R.A.forEach(a=>ins(a.g,a.t,T));LD=Date.now();const ok=saveAll()&&store('st-loaded',LD);render();
+    return ok?R.A.length+' Einträge gespeichert.':'Geladen, aber nicht gespeichert.';
+  }
+  if(!R.C.length&&!R.A.length)return`Abgleich: alles identisch (${R.same} Einträge), nichts zu tun.`;
+  MG={...R,T};
+  const by={};['s','o','d','w','e'].forEach(g=>all(g).forEach(x=>nrs(g,x).forEach(n=>by[n]=by[n]||nm(g,x).filter(Boolean).join(' '))));
+  $('mgs').textContent=`${R.same} identisch · ${R.C.length} unterschiedlich · ${R.A.length} neu`+(T.part?' · Rest bleibt unverändert':R.only?` · ${R.only} nur bei dir (bleiben)`:'');
+  $('mga').hidden=!R.C.length;$('mga').style.display=R.C.length?'':'none';
+  const opt=(n,v,t,h,g,x)=>`<div class="op"><label class="ck"><input type="radio" name="c${n}" value="${v}"><span><small>${t}</small>${h}</span></label>${x?eb(v+n):''}</div>${x?ep(v+n,g,x):''}`;
+  $('mgl').innerHTML=(R.C.length?'<h3>Unterschiedlich: Welche Version behalten?</h3>':'')+R.C.map((c,n)=>`<fieldset class="cf"><legend>${esc(nm(c.g,c.m)[0]||nm(c.g,c.m)[1])}${!c.ren&&nm(c.g,c.m)[0]&&nm(c.g,c.m)[1]?' · '+esc(nm(c.g,c.m)[1]):''}</legend>${opt(n,'m','Meine',show(c.g,c.m,c.ren),c.g,c.m)}${opt(n,'t','Geteilte',show(c.tg,c.t,c.ren),c.tg,c.t)}${c.ren?opt(n,'b','Beide behalten',''):''}</fieldset>`).join('')
+    +(R.A.length?'<h3>Neu: wird ergänzt</h3>':'')+R.A.map((a,n)=>{const d=nrs(a.g,a.t).find(x=>by[x]);return`<div class="cf"><div class="op"><label class="ck"><input type="checkbox" name="a${n}" checked><span><small>${GN[a.g]}</small>${esc(nm(a.g,a.t).filter(Boolean).join(' · '))}<br>${show(a.g,a.t)}${d?`<small class="u">Nummer ${esc(d)} steht bei dir schon unter „${esc(by[d])}“</small>`:''}</span></label>${eb('a'+n)}</div>${ep('a'+n,a.g,a.t)}</div>`}).join('');
+  $('mge').textContent='';open1();$('mg').showModal();$('mgl').scrollTop=0;
+  return'Abgleich geöffnet.';
+}
+const pick=n=>{const r=$('mgl').querySelector(`[name=c${n}]:checked`);return r&&r.value};
+function open1(){const n=MG.C.filter((c,i)=>!pick(i)).length;$('mgo').disabled=n>0;$('mgo').textContent=n?`Noch ${n} offen`:'Übernehmen'}
+$('mgl').onchange=()=>{$('mge').textContent='';open1()};
+$('mgl').onclick=e=>{
+  const b=e.target.closest('[data-ed]');if(!b)return;
+  const p=$('ep-'+b.dataset.ed),o=p.hidden;p.hidden=!o;b.textContent=o?'Verwerfen':'Ändern';b.setAttribute('aria-expanded',o);$('mge').textContent='';
+  if(o){b.parentNode.querySelector('input').checked=true;open1();p.querySelector('input').focus()}else p.querySelectorAll('input').forEach(f=>f.value=f.defaultValue);
+};
+$('mga').onclick=e=>{const b=e.target.closest('[data-all]');if(!b)return;$('mgl').querySelectorAll(`[type=radio][value=${b.dataset.all}]`).forEach(r=>r.checked=true);open1()};
+$('mgc').onclick=()=>$('mg').close();
+$('mg').onclose=()=>{if(MG){MG=null;$('msg').textContent='Abgleich abgebrochen, nichts geändert.'}};
+$('mgo').onclick=()=>{
+  const{C,A,T}=MG,ch=C.map((c,n)=>({c,p:pick(n),m:edited('m'+n,c.g,c.m),t:edited('t'+n,c.tg,c.t)})).map(y=>({...y,m:y.p==='t'?null:y.m,t:y.p==='m'?null:y.t}));
+  const add=A.map((a,n)=>({...a,n,e:edited('a'+n,a.g,a.t)})).filter(a=>$('mgl').querySelector(`[name=a${a.n}]`).checked);
+  const bad=[...ch.flatMap(y=>[y.m===false&&y.c.m&&nm(y.c.g,y.c.m),y.t===false&&nm(y.c.tg,y.c.t)]),...add.map(a=>a.e===false&&nm(a.g,a.t))].find(Boolean);
+  if(bad){$('mge').textContent=`Bei „${bad.filter(Boolean).join(' ')}“ fehlt eine Nummer.`;return}
+  ch.forEach(({c,p,m,t})=>{if(p==='t'){put(c,T);if(t)ovr(c.g,c.i,t)}else if(m)ovr(c.g,c.i,m)});
+  const neu=(g,x,e)=>{const i=ins(g,x,T);if(e)ovr(g,i,e)};
+  ch.forEach(({c,p,t})=>{if(p==='b')neu(c.tg,c.t,t)});add.forEach(a=>neu(a.g,a.t,a.e));
+  const k=ch.filter(y=>y.p==='t'||y.m).length,b=ch.filter(y=>y.p==='b').length+add.length;
+  MG=null;const ok=saveAll();render();$('mg').close();
+  $('msg').textContent=ok?`Abgleich gespeichert: ${k} geändert, ${b} ergänzt.`:'Abgleich übernommen, aber nicht gespeichert.';
+};
 function load(t){
   let d;try{d=JSON.parse(t.trim().replace(/^\uFEFF/,''))}catch(x){return'Kein gültiges Format: Text unvollständig oder verändert. Bitte den kompletten Inhalt der Datei einfügen.'}
   const bad='Format stimmt nicht: erwartet wird die Nummerndatei der Stationstelefone.';
@@ -358,6 +622,10 @@ function load(t){
     if(d.dienst!==undefined||d.weitere!==undefined){const a=d.dienst||[],b=d.weitere||[];if(!vd(a)||!vd(b))return bad;dn={dienst:a,weitere:b}}
     if(d.dect!==undefined){if(!va(d.dect))return bad;xd=cvd(d.dect)}
     if(d.hinweise!==undefined){if(!d.hinweise||typeof d.hinweise!=='object'||Array.isArray(d.hinweise)||!Object.values(d.hinweise).every(x=>typeof x==='string'))return bad;hw=d.hinweise}
+    if(d.geteilt!==undefined){
+      const ow=d.eigene||[];if(!Array.isArray(ow)||ow.length&&!valid(ow))return bad;
+      return compare({s:st||[],o:ow,d:dn?dn.dienst:[],w:dn?dn.weitere:[],e:xd||[],h:hw||{},part:!!d.teil});
+    }
     if(!st&&!dn&&!xd&&!hw)return bad;
   }else return bad;
   if(st)D=st;if(dn)N=dn;if(xd)X=xd;if(hw){H=hw;OK={}}LD=Date.now();render();
@@ -372,7 +640,7 @@ $('file').onchange=async e=>{
 $('take').onclick=()=>{
   const t=$('txt').value;if(!t.trim()){$('msg').textContent='Textfeld ist leer.';return}
   const m=load(t);$('msg').textContent=m;
-  if(/gespeichert|Geladen/.test(m)){$('txt').value='';$('paste').open=false}
+  if(/gespeichert|Geladen|Abgleich/.test(m)){$('txt').value='';$('paste').open=false}
 };
 if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let rl=false;
   sw.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;bk();location.reload()});
